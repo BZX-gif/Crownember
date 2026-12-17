@@ -35,7 +35,7 @@ export function FlowerBurst() {
         size: 46 + Math.random() * 44,
         variant: VARIANTS[id % VARIANTS.length],
       };
-      setBursts((prev) => [...prev.slice(-14), burst]);
+      setBursts((prev) => [...prev.slice(-9), burst]);
       const timer = setTimeout(() => {
         setBursts((prev) => prev.filter((b) => b.id !== id));
         timers.current.delete(id);

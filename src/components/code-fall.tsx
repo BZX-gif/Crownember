@@ -2,28 +2,28 @@
 
 import { useEffect, useRef } from "react";
 
-const GLYPH_COLORS = ["#FF3D6E", "#FF6A3D", "#FF8A3D", "#FF9AB8", "#FFD3A3", "#FF7AA8"];
-const GLYPH_POOL = "<>/{}[]01✿❀#$bzx".split("");
+const GLYPH_COLORS = ["#FF3D6E", "#FF6A3D", "#FF8A3D", "#FF9AB8", "#FFD3A3"];
+const GLYPH_POOL = "<>/{}[]01✿#$".split("");
+const COLUMN_GAP = 46;
+const SS = 2;
 
-interface Glyph {
+interface FallGlyph {
   x: number;
   y: number;
+  speed: number; // px per second
   size: number;
-  speed: number;
-  sway: number;
-  swaySpeed: number;
-  phase: number;
-  rotation: number;
-  spin: number;
   alpha: number;
   color: string;
   char: string;
 }
 
+type Sprite = { canvas: HTMLCanvasElement; w: number; h: number };
+
 /**
- * Code tumbling over the whole site, forever: glyphs fall, sway
- * and revolve as they drop. One full-viewport canvas, ~55 glyphs.
- * Renders nothing for reduced-motion users.
+ * Code raining gently over the whole site in neat columns —
+ * orderly, not scattered. Glyphs are pre-rendered sprites,
+ * capped at ~30fps and 1.25x pixel ratio, so it costs almost
+ * nothing. Renders nothing for reduced-motion users.
  */
 export function CodeFall() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -37,23 +37,39 @@ export function CodeFall() {
     const cvs: HTMLCanvasElement = canvas;
     const g: CanvasRenderingContext2D = ctx;
 
+    const sprites = new Map<string, Sprite>();
+    function spriteFor(char: string, color: string, size: number): Sprite {
+      const key = `${char}|${color}|${size}`;
+      let s = sprites.get(key);
+      if (s) return s;
+      const px = Math.ceil(size * SS);
+      const tile = document.createElement("canvas");
+      tile.width = tile.height = px * 2;
+      const tc = tile.getContext("2d")!;
+      tc.font = `700 ${px}px ui-monospace, Menlo, monospace`;
+      tc.fillStyle = color;
+      tc.textAlign = "center";
+      tc.textBaseline = "middle";
+      tc.fillText(char, tile.width / 2, tile.height / 2 + px * 0.04);
+      s = { canvas: tile, w: tile.width / SS, h: tile.height / SS };
+      sprites.set(key, s);
+      return s;
+    }
+
     let width = 0;
     let height = 0;
-    let glyphs: Glyph[] = [];
+    let glyphs: FallGlyph[] = [];
     let raf = 0;
+    let lastTime = 0;
+    let lastDraw = 0;
 
-    function spawn(anywhere: boolean): Glyph {
+    function spawn(x: number, anywhere: boolean): FallGlyph {
       return {
-        x: Math.random() * width,
-        y: anywhere ? Math.random() * height : -24,
-        size: 11 + Math.random() * 9,
-        speed: 0.35 + Math.random() * 0.95,
-        sway: 12 + Math.random() * 30,
-        swaySpeed: 0.0006 + Math.random() * 0.0012,
-        phase: Math.random() * Math.PI * 2,
-        rotation: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.03,
-        alpha: 0.3 + Math.random() * 0.5,
+        x,
+        y: anywhere ? Math.random() * height : -30 - Math.random() * 60,
+        speed: 26 + Math.random() * 34,
+        size: 13 + Math.random() * 4,
+        alpha: 0.28 + Math.random() * 0.4,
         color: GLYPH_COLORS[(Math.random() * GLYPH_COLORS.length) | 0],
         char: GLYPH_POOL[(Math.random() * GLYPH_POOL.length) | 0],
       };
@@ -62,40 +78,37 @@ export function CodeFall() {
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       cvs.width = Math.floor(width * dpr);
       cvs.height = Math.floor(height * dpr);
       cvs.style.width = `${width}px`;
       cvs.style.height = `${height}px`;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.max(16, Math.min(56, Math.floor(width / 26)));
-      glyphs = Array.from({ length: count }, () => spawn(true));
+      const columns = Math.max(4, Math.floor(width / COLUMN_GAP));
+      glyphs = [];
+      for (let i = 0; i < columns; i++) {
+        const x = (i + 0.5) * (width / columns);
+        glyphs.push(spawn(x, true));
+      }
     }
 
-    function drawGlyph(gl: Glyph, t: number) {
-      const x = gl.x + Math.sin(t * gl.swaySpeed + gl.phase) * gl.sway * 0.4;
-      g.save();
-      g.translate(x, gl.y);
-      g.rotate(gl.rotation);
-      g.globalAlpha = gl.alpha;
-      g.fillStyle = gl.color;
-      g.font = `600 ${gl.size}px ui-monospace, Menlo, monospace`;
-      g.textAlign = "center";
-      g.textBaseline = "middle";
-      g.fillText(gl.char, 0, 0);
-      g.restore();
-    }
+    function frame(time: number) {
+      raf = requestAnimationFrame(frame);
+      if (time - lastDraw < 33) return; // ~30fps cap
+      const dt = lastTime ? Math.min(time - lastTime, 100) : 16;
+      lastTime = time;
+      lastDraw = time;
 
-    function frame(t: number) {
       g.clearRect(0, 0, width, height);
       for (let i = 0; i < glyphs.length; i++) {
         const gl = glyphs[i];
-        gl.y += gl.speed;
-        gl.rotation += gl.spin;
-        if (gl.y > height + 28) glyphs[i] = spawn(false);
-        drawGlyph(gl, t);
+        gl.y += (gl.speed * dt) / 1000;
+        if (gl.y > height + 32) glyphs[i] = spawn(gl.x, false);
+        const s = spriteFor(gl.char, gl.color, Math.round(gl.size));
+        g.globalAlpha = gl.alpha;
+        g.drawImage(s.canvas, gl.x - s.w / 2, gl.y - s.h / 2, s.w, s.h);
       }
-      raf = requestAnimationFrame(frame);
+      g.globalAlpha = 1;
     }
 
     resize();

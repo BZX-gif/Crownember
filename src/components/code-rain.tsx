@@ -30,12 +30,13 @@ export function CodeRain({ className }: { className?: string }) {
     let drops: number[] = [];
     let raf = 0;
     let last = 0;
+    let visible = true;
 
     function resize() {
       const parent = cvs.parentElement;
       width = parent?.clientWidth ?? window.innerWidth;
       height = parent?.clientHeight ?? 480;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       cvs.width = Math.floor(width * dpr);
       cvs.height = Math.floor(height * dpr);
       cvs.style.width = `${width}px`;
@@ -49,6 +50,7 @@ export function CodeRain({ className }: { className?: string }) {
 
     function frame(t: number) {
       raf = requestAnimationFrame(frame);
+      if (!visible) return; // paused off-screen: zero cost
       if (t - last < 66) return; // ~15fps is plenty for rain
       last = t;
       g.fillStyle = "rgba(0,0,0,0.09)";
@@ -67,9 +69,17 @@ export function CodeRain({ className }: { className?: string }) {
 
     resize();
     raf = requestAnimationFrame(frame);
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.02 },
+    );
+    io.observe(cvs);
     window.addEventListener("resize", resize);
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       window.removeEventListener("resize", resize);
     };
   }, []);
