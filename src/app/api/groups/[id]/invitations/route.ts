@@ -59,7 +59,7 @@ export async function POST(req: Request, context: { params: Promise<{ id: string
   }
   if (!USERNAME_RE.test(username)) {
     return NextResponse.json(
-      { error: "That does not look like a VYRON username." },
+      { error: "That does not look like a BlazeZoneX username." },
       { status: 400 },
     );
   }
