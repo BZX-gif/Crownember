@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-const PETAL_COLORS = ["#FF3D6E", "#FF6A3D", "#FF8A3D", "#FF9AB8", "#FFD3A3", "#FF7AA8"];
+const GLYPH_COLORS = ["#FF3D6E", "#FF6A3D", "#FF8A3D", "#FF9AB8", "#FFD3A3", "#FF7AA8"];
+const GLYPH_POOL = "<>/{}[]01✿❀#$bzx".split("");
 
-interface Petal {
+interface Glyph {
   x: number;
   y: number;
   size: number;
@@ -16,15 +17,15 @@ interface Petal {
   spin: number;
   alpha: number;
   color: string;
+  char: string;
 }
 
 /**
- * Petals drifting over the whole site, forever. One full-viewport
- * canvas, transform-only per-petal motion, ~60 petals max.
- * Renders nothing for reduced-motion users (CSS also stops the
- * SVG blooms that accompany it).
+ * Code tumbling over the whole site, forever: glyphs fall, sway
+ * and revolve as they drop. One full-viewport canvas, ~55 glyphs.
+ * Renders nothing for reduced-motion users.
  */
-export function PetalFall() {
+export function CodeFall() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -33,28 +34,28 @@ export function PetalFall() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    // Aliases with definite types for use inside nested closures.
     const cvs: HTMLCanvasElement = canvas;
     const g: CanvasRenderingContext2D = ctx;
 
     let width = 0;
     let height = 0;
-    let petals: Petal[] = [];
+    let glyphs: Glyph[] = [];
     let raf = 0;
 
-    function spawn(anywhere: boolean): Petal {
+    function spawn(anywhere: boolean): Glyph {
       return {
         x: Math.random() * width,
-        y: anywhere ? Math.random() * height : -20,
-        size: 5 + Math.random() * 8,
-        speed: 0.35 + Math.random() * 0.9,
-        sway: 14 + Math.random() * 34,
+        y: anywhere ? Math.random() * height : -24,
+        size: 11 + Math.random() * 9,
+        speed: 0.35 + Math.random() * 0.95,
+        sway: 12 + Math.random() * 30,
         swaySpeed: 0.0006 + Math.random() * 0.0012,
         phase: Math.random() * Math.PI * 2,
         rotation: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.02,
-        alpha: 0.35 + Math.random() * 0.45,
-        color: PETAL_COLORS[(Math.random() * PETAL_COLORS.length) | 0],
+        spin: (Math.random() - 0.5) * 0.03,
+        alpha: 0.3 + Math.random() * 0.5,
+        color: GLYPH_COLORS[(Math.random() * GLYPH_COLORS.length) | 0],
+        char: GLYPH_POOL[(Math.random() * GLYPH_POOL.length) | 0],
       };
     }
 
@@ -67,34 +68,32 @@ export function PetalFall() {
       cvs.style.width = `${width}px`;
       cvs.style.height = `${height}px`;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.max(18, Math.min(64, Math.floor(width / 22)));
-      petals = Array.from({ length: count }, () => spawn(true));
+      const count = Math.max(16, Math.min(56, Math.floor(width / 26)));
+      glyphs = Array.from({ length: count }, () => spawn(true));
     }
 
-    function drawPetal(p: Petal, t: number) {
-      const x = p.x + Math.sin(t * p.swaySpeed + p.phase) * p.sway * 0.4;
+    function drawGlyph(gl: Glyph, t: number) {
+      const x = gl.x + Math.sin(t * gl.swaySpeed + gl.phase) * gl.sway * 0.4;
       g.save();
-      g.translate(x, p.y);
-      g.rotate(p.rotation);
-      g.globalAlpha = p.alpha;
-      g.fillStyle = p.color;
-      g.beginPath();
-      // A petal: pointed oval.
-      g.moveTo(0, -p.size);
-      g.bezierCurveTo(p.size * 0.75, -p.size * 0.3, p.size * 0.55, p.size * 0.7, 0, p.size);
-      g.bezierCurveTo(-p.size * 0.55, p.size * 0.7, -p.size * 0.75, -p.size * 0.3, 0, -p.size);
-      g.fill();
+      g.translate(x, gl.y);
+      g.rotate(gl.rotation);
+      g.globalAlpha = gl.alpha;
+      g.fillStyle = gl.color;
+      g.font = `600 ${gl.size}px ui-monospace, Menlo, monospace`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(gl.char, 0, 0);
       g.restore();
     }
 
     function frame(t: number) {
       g.clearRect(0, 0, width, height);
-      for (let i = 0; i < petals.length; i++) {
-        const p = petals[i];
-        p.y += p.speed;
-        p.rotation += p.spin;
-        if (p.y > height + 24) petals[i] = spawn(false);
-        drawPetal(p, t);
+      for (let i = 0; i < glyphs.length; i++) {
+        const gl = glyphs[i];
+        gl.y += gl.speed;
+        gl.rotation += gl.spin;
+        if (gl.y > height + 28) glyphs[i] = spawn(false);
+        drawGlyph(gl, t);
       }
       raf = requestAnimationFrame(frame);
     }

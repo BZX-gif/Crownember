@@ -25,21 +25,45 @@ export default function Image() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <svg width="56" height="56" viewBox="0 0 32 32" fill="none">
-            <defs>
-              <linearGradient id="og-petal" x1="16" y1="4" x2="16" y2="26" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#FF3D6E" />
-                <stop offset="1" stopColor="#FF8A3D" />
-              </linearGradient>
-            </defs>
-            <rect width="32" height="32" rx="9" fill="#000000" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="1.2" />
-            <g fill="url(#og-petal)">
-              {PETALS.map((a) => (
-                <ellipse key={a} cx="16" cy="10.2" rx="3.1" ry="5.4" transform={`rotate(${a} 16 16)`} />
-              ))}
-            </g>
-            <circle cx="16" cy="16" r="3.4" fill="#FFD3A3" />
-          </svg>
+          <div
+            style={{
+              position: "relative",
+              width: 60,
+              height: 60,
+              borderRadius: 14,
+              background: "#000000",
+              border: "1px solid #404040",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            {["<", ">", "/", "{", "}", "0", "1", "*"].map((glyph, i) => {
+              const a = (i / 8) * Math.PI * 2;
+              const x = 30 + 19 * Math.cos(a);
+              const y = 30 + 19 * Math.sin(a);
+              return (
+                <span
+                  key={i}
+                  style={{
+                    position: "absolute",
+                    left: x - 6,
+                    top: y - 8,
+                    fontSize: 11,
+                    fontWeight: 700,
+                    color: i % 2 ? "#FF8A3D" : "#FF3D6E",
+                    fontFamily: "monospace",
+                    transform: `rotate(${(a * 180) / Math.PI + 90}deg)`,
+                  }}
+                >
+                  {glyph}
+                </span>
+              );
+            })}
+            <span style={{ fontSize: 13, fontWeight: 700, color: "#FFD3A3", fontFamily: "monospace" }}>
+              {"</>"}
+            </span>
+          </div>
           <div style={{ display: "flex", fontSize: 32, fontWeight: 600, letterSpacing: 0.5 }}>
             <span>Blaze</span>
             <span style={{ color: "#FF6A3D" }}>ZoneX</span>
@@ -48,7 +72,7 @@ export default function Image() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 22, color: "#FF8A3D", letterSpacing: 3 }}>
-            {"</>"} WHERE THE WILD WEB BLOOMS {"{ }"}
+            {"<>/{}[]01 * WHERE THE WILD WEB BLOOMS"}
           </div>
           <div
             style={{

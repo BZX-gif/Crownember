@@ -136,7 +136,7 @@ export default async function HomePage({
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
               Plant a post and watch a whole garden grow — a permanent forum,
               live rooms, private groups and the people who matter, blooming
-              together in one wild place. Click anywhere. Flowers happen.
+              together in one wild place. Click anywhere. Code blooms.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {publicUser ? (

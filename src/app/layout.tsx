@@ -4,7 +4,7 @@ import "./globals.css";
 import { Chrome } from "@/components/chrome";
 import { SecurityGuard } from "@/components/security-guard";
 import { ToastProvider } from "@/components/toast";
-import { PetalFall } from "@/components/petal-fall";
+import { CodeFall } from "@/components/code-fall";
 import { FlowerBurst } from "@/components/flower-burst";
 import { getSessionUser } from "@/lib/auth";
 import { countPendingRequests } from "@/lib/social";
@@ -66,7 +66,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="min-h-screen bg-black text-fg antialiased">
         <ToastProvider>
           <SecurityGuard />
-          <PetalFall />
+          <CodeFall />
           <FlowerBurst />
           <Chrome user={publicUser} pendingRequests={pendingRequests}>
             {children}

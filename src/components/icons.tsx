@@ -283,15 +283,37 @@ export const ShieldCheckIcon = (p: IconProps) => (
     <path d="m9 12 2 2 4-4" />
   </Icon>
 );
-/** A simple five-petal bloom. */
+/** A bloom shaped out of code glyphs around a "</>" heart. */
 export const FlowerIcon = (p: IconProps) => (
   <Icon {...p}>
-    <circle cx="12" cy="7.6" r="3.4" />
-    <circle cx="16.5" cy="11" r="3.4" />
-    <circle cx="14.8" cy="16.2" r="3.4" />
-    <circle cx="9.2" cy="16.2" r="3.4" />
-    <circle cx="7.5" cy="11" r="3.4" />
-    <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+    <g
+      fontFamily="ui-monospace, Menlo, monospace"
+      fontWeight="700"
+      textAnchor="middle"
+      dominantBaseline="central"
+      fill="currentColor"
+      stroke="none"
+    >
+      {["<", ">", "/", "{", "}", "0", "1", "✿"].map((glyph, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        const x = 12 + 6.8 * Math.cos(a);
+        const y = 12 + 6.8 * Math.sin(a);
+        return (
+          <text
+            key={i}
+            x={x}
+            y={y}
+            fontSize="4.6"
+            transform={`rotate(${(a * 180) / Math.PI + 90} ${x} ${y})`}
+          >
+            {glyph}
+          </text>
+        );
+      })}
+      <text x="12" y="12.4" fontSize="5.4">
+        {"</>"}
+      </text>
+    </g>
   </Icon>
 );
 export const FlameIcon = (p: IconProps) => (
