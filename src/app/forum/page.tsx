@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Forum",
-  description: "The permanent record of VYRON: ideas, questions and conversations.",
+  description: "The permanent record of CrownRemember: ideas, questions and conversations.",
 };
 
 const PAGE_SIZE = 20;
@@ -107,7 +107,7 @@ export default async function ForumPage({
             className={cn(
               "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors",
               !validCategory
-                ? "border-line-strong bg-white/[0.07] text-fg"
+                ? "border-line-strong bg-[rgba(139,53,255,0.07)] text-fg"
                 : "border-line text-muted hover:border-line-strong hover:text-fg",
             )}
           >
@@ -120,7 +120,7 @@ export default async function ForumPage({
               className={cn(
                 "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors",
                 validCategory === c.slug
-                  ? "border-line-strong bg-white/[0.07] text-fg"
+                  ? "border-line-strong bg-[rgba(139,53,255,0.07)] text-fg"
                   : "border-line text-muted hover:border-line-strong hover:text-fg",
               )}
             >
@@ -135,7 +135,7 @@ export default async function ForumPage({
             href={forumHref({ category: dir.category })}
             className={cn(
               "inline-flex h-8 items-center rounded-md px-3 text-xs font-medium transition-colors",
-              popular ? "text-muted hover:text-fg" : "bg-white/[0.06] text-fg",
+              popular ? "text-muted hover:text-fg" : "bg-[rgba(139,53,255,0.06)] text-fg",
             )}
           >
             Latest
@@ -144,7 +144,7 @@ export default async function ForumPage({
             href={forumHref({ category: dir.category, sort: "popular" })}
             className={cn(
               "inline-flex h-8 items-center rounded-md px-3 text-xs font-medium transition-colors",
-              popular ? "bg-white/[0.06] text-fg" : "text-muted hover:text-fg",
+              popular ? "bg-[rgba(139,53,255,0.06)] text-fg" : "text-muted hover:text-fg",
             )}
           >
             Popular
@@ -160,7 +160,7 @@ export default async function ForumPage({
           description={
             page > 1
               ? "You have reached the end of the archive."
-              : "VYRON does not manufacture posts or engagement. The first real conversation can start here."
+              : "CrownRemember does not manufacture posts or engagement. The first real conversation can start here."
           }
           action={
             page > 1 ? (
@@ -172,7 +172,7 @@ export default async function ForumPage({
                 href={publicUser ? "/forum/new" : "/register"}
                 className={buttonClass("primary", "sm")}
               >
-                {publicUser ? "Start a conversation" : "Join VYRON"}
+                {publicUser ? "Start a conversation" : "Join CrownRemember"}
               </Link>
             )
           }

@@ -12,7 +12,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("VYRON page error:", error);
+    console.error("CrownRemember page error:", error);
   }, [error]);
 
   return (

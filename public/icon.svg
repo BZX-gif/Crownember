@@ -1,5 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="VYRON">
-  <rect width="64" height="64" rx="15" fill="#050505"/>
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#2a2a2f" stroke-width="1.5"/>
-  <path d="M17 21 32 45l15-24" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CrownRemember">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B35FF"/>
+      <stop offset="1" stop-color="#B56BFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M16.4 43.2 13.8 24.8l9.6 6.2L32 18.8l8.6 12.2 9.6-6.2-2.6 18.4z" fill="#ffffff"/>
+  <rect x="16" y="46" width="32" height="4.2" rx="2.1" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="32" cy="16.4" r="2.7" fill="#ffffff"/>
+  <circle cx="13.2" cy="21.6" r="2" fill="#ffffff" fill-opacity="0.85"/>
+  <circle cx="50.8" cy="21.6" r="2" fill="#ffffff" fill-opacity="0.85"/>
 </svg>

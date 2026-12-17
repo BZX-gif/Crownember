@@ -368,7 +368,7 @@ export function VoicePanel({
             onClick={startRecording}
             disabled={sending || sentFlash}
             title="Record a voice note (max 25s, burns when anyone leaves)"
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-line bg-white/[0.04] px-2.5 text-[11px] text-fg transition-colors hover:border-line-strong disabled:opacity-40"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-line bg-[rgba(139,53,255,0.04)] px-2.5 text-[11px] text-fg transition-colors hover:border-line-strong disabled:opacity-40"
           >
             <MicIcon size={13} />
             {sending ? "Sending…" : sentFlash ? "Sent" : "Voice note"}
@@ -392,8 +392,8 @@ export function VoicePanel({
                 className={cn(
                   "flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-1 transition-colors",
                   active
-                    ? "border-line-strong bg-white/[0.08] text-fg"
-                    : "border-line bg-white/[0.02] text-muted hover:border-line-strong hover:text-fg",
+                    ? "border-line-strong bg-[rgba(139,53,255,0.08)] text-fg"
+                    : "border-line bg-[rgba(139,53,255,0.02)] text-muted hover:border-line-strong hover:text-fg",
                 )}
               >
                 <Avatar name={n.author.username} size={18} avatarUrl={avatarUrlFor(n.author)} />
@@ -449,7 +449,7 @@ export function VoicePanel({
             <button
               type="button"
               onClick={startRecording}
-              className="rounded-md border border-line-strong px-2.5 py-1 text-[11px] text-fg transition-colors hover:bg-white/[0.06]"
+              className="rounded-md border border-line-strong px-2.5 py-1 text-[11px] text-fg transition-colors hover:bg-[rgba(139,53,255,0.06)]"
             >
               Try again
             </button>
@@ -491,7 +491,7 @@ export function VoicePanel({
           <button
             type="submit"
             disabled={!keyCurrent || keyNext.length < 6}
-            className="h-7 rounded border border-line-strong px-2.5 text-[11px] text-fg transition-colors hover:bg-white/[0.06] disabled:opacity-40"
+            className="h-7 rounded border border-line-strong px-2.5 text-[11px] text-fg transition-colors hover:bg-[rgba(139,53,255,0.06)] disabled:opacity-40"
           >
             Rotate
           </button>

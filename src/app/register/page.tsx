@@ -11,8 +11,8 @@ import { ShieldIcon } from "@/components/icons";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Join VYRON",
-  description: "Create a free VYRON account.",
+  title: "Join CrownRemember",
+  description: "Create a free CrownRemember account.",
 };
 
 export default async function RegisterPage() {
@@ -25,18 +25,19 @@ export default async function RegisterPage() {
     <div className="mx-auto grid w-full max-w-5xl items-start gap-12 px-5 py-12 lg:grid-cols-[1fr_400px] lg:gap-20">
       <div className="hidden lg:block">
         <Brand size={30} />
-        <h1 className="display-title mt-10 text-4xl leading-[1.1] text-fg">
-          A place to be
+        <p className="eyebrow mt-8">CrownRemember</p>
+        <h1 className="display-title mt-3 text-4xl leading-[1.08] text-fg">
+          Your Memories.
           <br />
-          taken seriously.
+          <span className="text-gradient-royal">Lifelong.</span>
         </h1>
         <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-          VYRON is a social platform built around conversation instead of
+          CrownRemember is a social platform built around conversation instead of
           engagement metrics. Join free, choose a username, and write something
           worth replying to.
         </p>
 
-        <div className="mt-9 max-w-sm rounded-xl border border-line bg-panel p-5">
+        <div className="glass-card mt-9 max-w-sm rounded-2xl p-5">
           <div className="flex items-center justify-between text-xs">
             <span className="text-fg">Founding members</span>
             <span className="mono-meta">
@@ -49,8 +50,8 @@ export default async function RegisterPage() {
                 key={index}
                 className={
                   index < seats.taken
-                    ? "h-1.5 rounded-full bg-fg/80"
-                    : "h-1.5 rounded-full bg-white/[0.08]"
+                    ? "h-1.5 rounded-full bg-gradient-to-r from-accent to-royal shadow-[0_0_8px_rgba(139,53,255,0.7)]"
+                    : "h-1.5 rounded-full border border-line-strong/50"
                 }
               />
             ))}
@@ -70,9 +71,9 @@ export default async function RegisterPage() {
       <div className="mx-auto w-full max-w-sm lg:mt-2">
 
         {seats.open ? (
-          <div className="rounded-xl border border-line bg-panel p-6 sm:p-7">
+          <div className="glass-card rounded-2xl p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_36px_rgba(139,53,255,0.12)] sm:p-7">
             <p className="eyebrow">Create account</p>
-            <h1 className="display-title mt-2 text-2xl text-fg">Join VYRON</h1>
+            <h1 className="display-title mt-2 text-2xl text-fg">Join CrownRemember</h1>
             <p className="mt-1.5 text-xs leading-relaxed text-muted">
               Free, no card, no advertising. A founding seat is reserved for you.
             </p>
@@ -87,7 +88,7 @@ export default async function RegisterPage() {
 
         <p className="mt-4 text-center text-xs text-muted">
           Already a member?{" "}
-          <Link href="/login" className="text-fg underline underline-offset-4">
+          <Link href="/login" className="font-medium text-royal transition-colors hover:text-fg hover:underline hover:underline-offset-4">
             Sign in
           </Link>
         </p>

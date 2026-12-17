@@ -5,19 +5,26 @@ import { rooms, topicLikes, topics, users } from "@/db/schema";
 import { Avatar, FounderChip, RankBadge } from "@/components/ui";
 import { PostRow } from "@/components/post-row";
 import { BrandMark } from "@/components/brand";
+import { CrownVisual } from "@/components/crown-visual";
+import { Reveal } from "@/components/reveal";
 import { EmptyState, RoomGlyph, buttonClass } from "@/components/primitives";
 import {
   ActivityIcon,
   ArrowRightIcon,
   ChatIcon,
   ClockIcon,
+  CrownIcon,
+  DevicesIcon,
   FeedIcon,
   ForumIcon,
   LockIcon,
   MailIcon,
   PencilIcon,
+  PlayIcon,
+  ShieldCheckIcon,
   SparkIcon,
   UsersIcon,
+  ZapIcon,
 } from "@/components/icons";
 import { FOUNDING_LIMIT, getSeatStats } from "@/lib/access";
 import { getSessionUser } from "@/lib/auth";
@@ -104,98 +111,275 @@ export default async function HomePage({
 
   return (
     <div>
-      {/* ---------------- Editorial header ---------------- */}
-      <section className="border-b border-line">
-        <div className="page-shell grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+      {/* ---------------- Cinematic hero ---------------- */}
+      <section className="relative overflow-hidden border-b border-line">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_78%_8%,rgba(139,53,255,0.2),transparent_62%),radial-gradient(700px_480px_at_8%_92%,rgba(139,53,255,0.1),transparent_60%)]"
+        />
+        <div className="page-shell relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-8 lg:py-24">
           <div className="min-w-0">
-            <div className="flex items-center gap-2.5">
-              <BrandMark size={18} />
-              <p className="eyebrow">VYRON · Global social platform</p>
-            </div>
-            <h1 className="display-title mt-5 max-w-3xl text-[2.25rem] text-fg sm:text-[2.7rem] lg:text-6xl">
-              Conversations worth
-              <br className="hidden sm:block" /> returning to.
-            </h1>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-              A permanent forum for ideas that deserve to last, ephemeral rooms
-              for the thoughts that do not, and a small community of people who
-              show up.
+            <p className="inline-flex items-center gap-2 rounded-full border border-line-strong/70 bg-[rgba(139,53,255,0.09)] py-1.5 pl-2.5 pr-3.5 text-[12px] font-medium text-royal shadow-[0_0_20px_rgba(139,53,255,0.14)]">
+              <CrownIcon size={14} />
+              Remember. Relive. Forever.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <h1 className="display-title mt-6 text-[2.6rem] leading-[1.04] text-fg sm:text-6xl lg:text-[4.4rem]">
+              <span className="text-gradient-royal">CrownRemember</span>
+              <span className="mt-1 block">
+                Your Memories.
+                <br />
+                Lifelong.
+              </span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
+              Store, organize and relive your most precious conversations with
+              elegance and simplicity — a permanent forum, live rooms, and the
+              people who matter, all in one beautiful place.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               {publicUser ? (
-                <>
-                  <Link href="/forum/new" className={buttonClass("primary", "md")}>
-                    <PencilIcon size={15} /> Write a post
-                  </Link>
-                  <Link href="/chat" className={buttonClass("secondary", "md")}>
-                    Open rooms <ArrowRightIcon size={15} />
-                  </Link>
-                </>
+                <Link href="/forum/new" className={buttonClass("primary", "lg")}>
+                  Start Now <ArrowRightIcon size={16} />
+                </Link>
               ) : (
-                <>
-                  <Link
-                    href={seats.open ? "/register" : "/register#waitlist"}
-                    className={buttonClass("primary", "md")}
-                  >
-                    {seats.open ? "Join VYRON" : "Join the waitlist"}
-                    <ArrowRightIcon size={15} />
-                  </Link>
-                  <Link href="/forum" className={buttonClass("secondary", "md")}>
-                    Read the forum
-                  </Link>
-                </>
+                <Link
+                  href={seats.open ? "/register" : "/register#waitlist"}
+                  className={buttonClass("primary", "lg")}
+                >
+                  Start Now <ArrowRightIcon size={16} />
+                </Link>
+              )}
+              <a href="#showcase" className={buttonClass("secondary", "lg")}>
+                <PlayIcon size={15} className="text-royal" /> Watch Demo
+              </a>
+              {publicUser ? (
+                <Link
+                  href="/chat"
+                  className="tap-target inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-muted transition-colors hover:text-royal"
+                >
+                  Open rooms <ArrowRightIcon size={14} />
+                </Link>
+              ) : (
+                <Link
+                  href="/forum"
+                  className="tap-target inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-muted transition-colors hover:text-royal"
+                >
+                  Read the forum <ArrowRightIcon size={14} />
+                </Link>
               )}
             </div>
-            <p className="mono-meta mt-5">
+            <p className="mono-meta mt-6">
               {stats.members} {stats.members === 1 ? "member" : "members"} ·{" "}
               {stats.conversations} {stats.conversations === 1 ? "conversation" : "conversations"} ·{" "}
               {seats.open ? `${seats.left} founding ${seats.left === 1 ? "seat" : "seats"} open` : "Founding membership closed"}
             </p>
+
+            <div className="glass-card mt-8 max-w-xl rounded-2xl p-5">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-medium text-fg">Founding membership</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                    The first ten members shape CrownRemember and keep a permanent Founding badge.
+                  </p>
+                </div>
+                <SparkIcon size={18} className="shrink-0 text-royal" />
+              </div>
+              <div className="mt-5 grid grid-cols-10 gap-1.5" aria-hidden="true">
+                {Array.from({ length: seats.max }, (_, i) => (
+                  <span
+                    key={i}
+                    className={
+                      i < seats.taken
+                        ? "h-1.5 rounded-full bg-gradient-to-r from-accent to-royal shadow-[0_0_8px_rgba(139,53,255,0.7)]"
+                        : "h-1.5 rounded-full border border-line-strong/50 bg-transparent"
+                    }
+                  />
+                ))}
+              </div>
+              <div className="mt-3 flex items-center justify-between">
+                <p className="mono-meta">
+                  {seats.taken}/{seats.max} claimed
+                </p>
+                <Link
+                  href="/register"
+                  className="text-xs font-medium text-royal transition-colors hover:text-fg hover:underline"
+                >
+                  {seats.open ? "Claim a seat" : "View waitlist"}
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-xl border border-line bg-panel p-5">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-medium text-fg">Founding membership</p>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
-                  The first ten members shape VYRON and keep a permanent Founding badge.
-                </p>
+          <CrownVisual className="animate-fade-in mx-auto w-full max-w-[540px] lg:max-w-none" />
+        </div>
+      </section>
+
+      {/* ---------------- Feature cards ---------------- */}
+      <section id="features" aria-labelledby="features-heading" className="scroll-mt-24">
+        <div className="page-shell py-14 sm:py-16">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Why CrownRemember</p>
+            <h2 id="features-heading" className="display-title mt-3 text-3xl text-fg sm:text-4xl">
+              Made to be returned to.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[15px]">
+              Everything here is real and already works: sign in, write, reply,
+              gather — on any device you own.
+            </p>
+          </Reveal>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              {
+                Icon: ZapIcon,
+                title: "Instant Access",
+                body: "Sign in and pick up right where you left off — the feed, your rooms and your messages, with no learning curve.",
+              },
+              {
+                Icon: ShieldCheckIcon,
+                title: "Secure Storage",
+                body: "Your permanent posts live on the forum, accounts are protected by hashed passwords and rate-limited sign-in, and the Vault stays passcode-sealed.",
+              },
+              {
+                Icon: CrownIcon,
+                title: "Premium Experience",
+                body: "A calm, considered space with reputation earned by contributing — never bought, never gamed by an algorithm.",
+              },
+              {
+                Icon: DevicesIcon,
+                title: "Across Devices",
+                body: "Fully responsive on phone, tablet and desktop, with touch-friendly controls and a bottom tab bar on mobile.",
+              },
+            ].map(({ Icon, title, body }) => (
+              <Reveal as="li" key={title} className="h-full">
+                <div className="glass-card group h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_20px_50px_rgba(0,0,0,0.45),0_0_36px_rgba(139,53,255,0.22)]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong/60 bg-[rgba(139,53,255,0.12)] text-royal shadow-[0_0_20px_rgba(139,53,255,0.22)] transition-shadow group-hover:shadow-[0_0_28px_rgba(139,53,255,0.4)]">
+                    <Icon size={20} />
+                  </span>
+                  <h3 className="mt-5 text-[15px] font-semibold text-fg">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------------- Product showcase ---------------- */}
+      <section id="showcase" aria-labelledby="showcase-heading" className="relative scroll-mt-24 overflow-hidden border-y border-line">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(760px_440px_at_18%_50%,rgba(139,53,255,0.13),transparent_62%)]"
+        />
+        <div className="page-shell relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+          <Reveal className="[perspective:1400px]">
+            <div className="glass-card overflow-hidden rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.55),0_0_50px_rgba(139,53,255,0.12)] lg:[transform:rotateY(-9deg)_rotateX(3deg)]">
+              <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+                <BrandMark size={22} />
+                <span className="text-[13px] font-semibold text-fg">
+                  Crown<span className="text-gradient-royal">Remember</span>
+                </span>
+                <span className="ml-auto flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2 w-2 rounded-full bg-[rgba(181,107,255,0.5)]" />
+                  <span className="h-2 w-2 rounded-full bg-[rgba(181,107,255,0.35)]" />
+                  <span className="h-2 w-2 rounded-full bg-[rgba(181,107,255,0.2)]" />
+                </span>
               </div>
-              <SparkIcon size={18} className="shrink-0 text-muted" />
+              <div className="grid sm:grid-cols-[132px_minmax(0,1fr)]">
+                <div className="hidden border-r border-line p-3 sm:block" aria-hidden="true">
+                  {SPACES.map(({ label, Icon }, index) => (
+                    <span
+                      key={label}
+                      className={
+                        index === 0
+                          ? "mb-0.5 flex items-center gap-2 rounded-md bg-[rgba(139,53,255,0.16)] px-2 py-1.5 text-[11px] font-medium text-fg"
+                          : "mb-0.5 flex items-center gap-2 rounded-md px-2 py-1.5 text-[11px] text-muted"
+                      }
+                    >
+                      <Icon size={12} className={index === 0 ? "text-royal" : undefined} />
+                      {label}
+                    </span>
+                  ))}
+                </div>
+                <div className="min-w-0 p-4">
+                  <p className="text-[13px] font-medium text-fg">Latest conversations</p>
+                  <div className="mt-2 divide-y divide-line/70">
+                    {visibleTopics.slice(0, 3).map(({ topic, author }) => (
+                      <Link
+                        key={topic.id}
+                        href={`/forum/${topic.id}`}
+                        className="group flex items-start gap-3 py-3"
+                      >
+                        <Avatar name={author.username} size={28} dev={author.isDev} avatarUrl={avatarUrlFor(author)} />
+                        <span className="min-w-0">
+                          <span className="block truncate text-[13px] font-medium text-fg group-hover:text-royal">
+                            {topic.title}
+                          </span>
+                          <span className="mt-0.5 block truncate text-[11px] text-subtle">
+                            {author.username} · {timeAgo(topic.createdAt)} · {topic.replyCount}{" "}
+                            {topic.replyCount === 1 ? "reply" : "replies"}
+                          </span>
+                        </span>
+                      </Link>
+                    ))}
+                    {visibleTopics.length === 0 && (
+                      <p className="py-4 text-xs leading-relaxed text-subtle">
+                        The feed is alive with real posts from real members — the next one can be yours.
+                      </p>
+                    )}
+                  </div>
+                  <p className="mono-meta mt-1 border-t border-line pt-3">
+                    {stats.members} members · {stats.conversations} conversations · live, never seeded
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="mt-5 grid grid-cols-10 gap-1.5" aria-hidden="true">
-              {Array.from({ length: seats.max }, (_, i) => (
-                <span
-                  key={i}
-                  className={
-                    i < seats.taken
-                      ? "h-1.5 rounded-full bg-fg"
-                      : "h-1.5 rounded-full border border-line bg-transparent"
-                  }
-                />
+          </Reveal>
+
+          <Reveal>
+            <p className="eyebrow">More Than Just Storage</p>
+            <h2 id="showcase-heading" className="display-title mt-3 text-3xl text-fg sm:text-4xl">
+              A World of Memories in One Place
+            </h2>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+              CrownRemember keeps the conversations that matter — the permanent
+              posts worth returning to, the fleeting rooms that clear themselves,
+              and the private circles where only your people can see you.
+            </p>
+            <ul className="mt-7 space-y-4">
+              {[
+                {
+                  Icon: ForumIcon,
+                  title: "A permanent forum",
+                  body: "Ideas, questions and stories that stay — written by real members, with reputation earned by contributing.",
+                },
+                {
+                  Icon: ClockIcon,
+                  title: "Rooms and the Vault",
+                  body: "Public rooms clear after three hours. The passcode-sealed Vault clears after fourteen minutes.",
+                },
+                {
+                  Icon: UsersIcon,
+                  title: "Groups and direct messages",
+                  body: "Private groups with roles and invitations, plus one-to-one messages and friend requests.",
+                },
+              ].map(({ Icon, title, body }) => (
+                <li key={title} className="flex gap-3.5">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong/60 bg-[rgba(139,53,255,0.1)] text-royal shadow-[0_0_16px_rgba(139,53,255,0.18)]">
+                    <Icon size={16} />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-medium text-fg">{title}</span>
+                    <span className="mt-1 block max-w-md text-sm leading-relaxed text-muted">{body}</span>
+                  </span>
+                </li>
               ))}
+            </ul>
+            <div className="mt-8">
+              <Link href="/forum" className={buttonClass("primary", "md")}>
+                Explore Features <ArrowRightIcon size={15} />
+              </Link>
             </div>
-            <div className="mt-3 flex items-center justify-between">
-              <p className="mono-meta">
-                {seats.taken}/{seats.max} claimed
-              </p>
-              {seats.open ? (
-                <Link
-                  href="/register"
-                  className="text-xs font-medium text-fg hover:underline"
-                >
-                  Claim a seat
-                </Link>
-              ) : (
-                <Link
-                  href="/register"
-                  className="text-xs font-medium text-fg hover:underline"
-                >
-                  View waitlist
-                </Link>
-              )}
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -211,8 +395,8 @@ export default async function HomePage({
                 aria-current={index === 0 ? "page" : undefined}
                 className={
                   index === 0
-                    ? "flex items-center gap-2.5 rounded-md bg-white/[0.055] px-2.5 py-2 text-[13px] font-medium text-fg"
-                    : "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-white/[0.035] hover:text-fg"
+                    ? "flex items-center gap-2.5 rounded-md bg-[rgba(139,53,255,0.055)] px-2.5 py-2 text-[13px] font-medium text-fg"
+                    : "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-[rgba(139,53,255,0.035)] hover:text-fg"
                 }
               >
                 <Icon size={15} />
@@ -232,7 +416,7 @@ export default async function HomePage({
                 href="/register"
                 className="flex items-center gap-2.5 rounded-md border border-line px-2.5 py-2 text-[13px] text-muted transition-colors hover:border-line-strong hover:text-fg"
               >
-                <SparkIcon size={15} /> Join VYRON
+                <SparkIcon size={15} /> Join CrownRemember
               </Link>
             )}
           </nav>
@@ -264,7 +448,7 @@ export default async function HomePage({
                 className={
                   popular
                     ? "rounded-md px-2.5 py-1 text-[11px] text-muted transition-colors hover:text-fg"
-                    : "rounded-md bg-white/[0.06] px-2.5 py-1 text-[11px] text-fg"
+                    : "rounded-md bg-[rgba(139,53,255,0.16)] px-2.5 py-1 text-[11px] font-medium text-fg shadow-[inset_0_0_0_1px_rgba(181,107,255,0.2)]"
                 }
               >
                 Latest
@@ -273,7 +457,7 @@ export default async function HomePage({
                 href="/?sort=popular"
                 className={
                   popular
-                    ? "rounded-md bg-white/[0.06] px-2.5 py-1 text-[11px] text-fg"
+                    ? "rounded-md bg-[rgba(139,53,255,0.16)] px-2.5 py-1 text-[11px] font-medium text-fg shadow-[inset_0_0_0_1px_rgba(181,107,255,0.2)]"
                     : "rounded-md px-2.5 py-1 text-[11px] text-muted transition-colors hover:text-fg"
                 }
               >
@@ -287,7 +471,7 @@ export default async function HomePage({
               className="mt-5"
               icon={<ForumIcon size={18} />}
               title="The first conversation is yours"
-              description="VYRON only shows real posts from real members. There is no seeded feed and no invented activity."
+              description="CrownRemember only shows real posts from real members. There is no seeded feed and no invented activity."
               action={
                 <Link
                   href={publicUser ? "/forum/new" : "/register"}
@@ -313,7 +497,7 @@ export default async function HomePage({
           <div className="mt-4 flex justify-end">
             <Link
               href="/forum"
-              className="tap-target inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-white/[0.04] hover:text-fg"
+              className="tap-target inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-[rgba(139,53,255,0.04)] hover:text-fg"
             >
               Open the full forum <ArrowRightIcon size={13} />
             </Link>
@@ -340,7 +524,7 @@ export default async function HomePage({
                   <Link
                     key={room.slug}
                     href={`/chat/${room.slug}`}
-                    className="group flex items-start gap-3 py-3 transition-colors hover:bg-white/[0.02]"
+                    className="group flex items-start gap-3 py-3 transition-colors hover:bg-[rgba(139,53,255,0.02)]"
                   >
                     <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-line text-muted transition-colors group-hover:text-fg">
                       <RoomGlyph icon={display.icon} size={14} />
@@ -377,7 +561,7 @@ export default async function HomePage({
                 <Link
                   key={member.id}
                   href={`/players/${encodeURIComponent(member.username)}`}
-                  className="flex items-center gap-2.5 py-2.5 transition-colors hover:bg-white/[0.02]"
+                  className="flex items-center gap-2.5 py-2.5 transition-colors hover:bg-[rgba(139,53,255,0.02)]"
                 >
                   <Avatar name={member.username} size={26} dev={member.dev} avatarUrl={avatarUrlFor(member)} />
                   <span className="min-w-0 flex-1">

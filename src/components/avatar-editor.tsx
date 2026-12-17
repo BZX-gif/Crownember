@@ -107,7 +107,7 @@ export function EditableAvatar({
           disabled={busy}
           aria-label={hasImage ? "Change profile photo" : "Add a profile photo"}
           title={hasImage ? "Change profile photo" : "Add a profile photo"}
-          className="absolute -bottom-0.5 right-0 flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-elevated text-muted shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-colors hover:bg-white/[0.12] hover:text-fg disabled:opacity-60"
+          className="absolute -bottom-0.5 right-0 flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-elevated text-muted shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-colors hover:bg-[rgba(139,53,255,0.12)] hover:text-fg disabled:opacity-60"
         >
           {busy ? (
             <span className="spinner h-3.5 w-3.5" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function EditableAvatar({
             onClick={() => void remove()}
             aria-label="Remove profile photo"
             title="Remove profile photo"
-            className="absolute -right-0.5 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-line-strong bg-elevated text-subtle shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-colors hover:bg-white/[0.12] hover:text-danger"
+            className="absolute -right-0.5 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-line-strong bg-elevated text-subtle shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition-colors hover:bg-[rgba(139,53,255,0.12)] hover:text-danger"
           >
             <XIcon size={11} />
           </button>

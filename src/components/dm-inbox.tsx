@@ -184,7 +184,7 @@ export function DmInbox({
               <li key={thread.other.id}>
                 <Link
                   href={`/messages/${encodeURIComponent(thread.other.username)}`}
-                  className="flex items-center gap-3 py-3.5 transition-colors hover:bg-white/[0.02]"
+                  className="flex items-center gap-3 py-3.5 transition-colors hover:bg-[rgba(139,53,255,0.02)]"
                 >
                   <Avatar name={thread.other.username} size={38} dev={thread.other.dev} avatarUrl={avatarUrlFor(thread.other)} />
                   <div className="min-w-0 flex-1">

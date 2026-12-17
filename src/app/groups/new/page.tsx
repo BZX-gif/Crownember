@@ -26,14 +26,14 @@ export default async function NewGroupPage() {
           <h1 className="display-title mt-5 text-3xl text-fg">Sign in to create a group</h1>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
             Every group has one accountable owner, so creating one requires a
-            real VYRON account.
+            real CrownRemember account.
           </p>
           <div className="mt-6 flex justify-center gap-2.5">
             <Link href="/login" className={buttonClass("secondary", "md")}>
               Sign in
             </Link>
             <Link href="/register" className={buttonClass("primary", "md")}>
-              Join VYRON
+              Join CrownRemember
             </Link>
           </div>
         </div>

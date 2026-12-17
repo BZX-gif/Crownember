@@ -31,7 +31,7 @@ export function Leaderboard({
             onClick={() => setTab("xp")}
             className={cn(
               "inline-flex h-8 items-center rounded-md px-3 text-xs font-medium transition-colors",
-              tab === "xp" ? "bg-white/[0.07] text-fg" : "text-muted hover:text-fg",
+              tab === "xp" ? "bg-[rgba(139,53,255,0.07)] text-fg" : "text-muted hover:text-fg",
             )}
           >
             Reputation
@@ -42,7 +42,7 @@ export function Leaderboard({
             onClick={() => setTab("likes")}
             className={cn(
               "inline-flex h-8 items-center rounded-md px-3 text-xs font-medium transition-colors",
-              tab === "likes" ? "bg-white/[0.07] text-fg" : "text-muted hover:text-fg",
+              tab === "likes" ? "bg-[rgba(139,53,255,0.07)] text-fg" : "text-muted hover:text-fg",
             )}
           >
             Appreciation
@@ -66,7 +66,7 @@ export function Leaderboard({
             <li key={person.id}>
               <Link
                 href={`/players/${encodeURIComponent(person.username)}`}
-                className="group grid grid-cols-[1.5rem_auto_minmax(0,1fr)_auto] items-center gap-3 py-3.5 transition-colors hover:bg-white/[0.02] sm:gap-4"
+                className="group grid grid-cols-[1.5rem_auto_minmax(0,1fr)_auto] items-center gap-3 py-3.5 transition-colors hover:bg-[rgba(139,53,255,0.02)] sm:gap-4"
               >
                 <span
                   className={cn(
@@ -88,7 +88,7 @@ export function Leaderboard({
                     {person.dev && <DevChip size="xs" />}
                   </span>
                   <span className="mt-1.5 flex items-center gap-2">
-                    <span className="hidden h-1 min-w-0 flex-1 max-w-[200px] overflow-hidden rounded-full bg-white/[0.07] sm:block">
+                    <span className="hidden h-1 min-w-0 flex-1 max-w-[200px] overflow-hidden rounded-full bg-[rgba(139,53,255,0.07)] sm:block">
                       <span
                         className="block h-full rounded-full bg-fg/70"
                         style={{ width: `${Math.max(3, person.rank.progress * 100)}%` }}

@@ -35,7 +35,7 @@ export function Chrome({
     <div className="flex min-h-screen flex-col">
       <a
         href="#main-content"
-        className="skip-link rounded-lg bg-fg px-4 py-2 text-xs font-medium text-ink"
+        className="skip-link rounded-lg bg-gradient-to-b from-[#A24DFF] to-[#8B35FF] px-4 py-2 text-xs font-medium text-white shadow-[0_0_20px_rgba(139,53,255,0.45)]"
       >
         Skip to content
       </a>

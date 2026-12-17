@@ -107,7 +107,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 ? "border-danger/25 bg-[#170d0f]/95"
                 : item.variant === "success"
                   ? "border-success/20 bg-[#0b1411]/95"
-                  : "border-line-strong bg-[#111113]/95",
+                  : "border-line-strong bg-[#150B24]/95 shadow-[0_18px_50px_rgba(0,0,0,0.55),0_0_24px_rgba(139,53,255,0.16)]",
             )}
             onMouseEnter={() => hold(item.id)}
             onMouseLeave={() => release(item.id)}

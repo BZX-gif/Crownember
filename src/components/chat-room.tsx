@@ -277,7 +277,7 @@ export function ChatRoom({
           <Link
             href="/chat"
             aria-label="Back to rooms"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-white/[0.05] hover:text-fg"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-[rgba(139,53,255,0.05)] hover:text-fg"
           >
             <ArrowLeftIcon size={18} />
           </Link>
@@ -392,7 +392,7 @@ export function ChatRoom({
                             className={cn(
                               "whitespace-pre-wrap break-words rounded-lg border px-3 py-2 text-[13px] leading-relaxed",
                               mine
-                                ? "border-line-strong bg-white/[0.06] text-fg"
+                                ? "border-line-strong bg-[rgba(139,53,255,0.06)] text-fg"
                                 : "border-line bg-panel text-[#e4e4e7]",
                             )}
                           >
@@ -411,7 +411,7 @@ export function ChatRoom({
                               }
                               aria-label="React to this message"
                               aria-expanded={paletteOpen}
-                              className="tap-target flex h-8 w-8 items-center justify-center rounded-md text-subtle opacity-0 transition-opacity hover:bg-white/[0.06] hover:text-fg focus-visible:opacity-100 focus:opacity-100 group-hover:opacity-100"
+                              className="tap-target flex h-8 w-8 items-center justify-center rounded-md text-subtle opacity-0 transition-opacity hover:bg-[rgba(139,53,255,0.06)] hover:text-fg focus-visible:opacity-100 focus:opacity-100 group-hover:opacity-100"
                             >
                               <SmileIcon size={13} />
                             </button>
@@ -458,7 +458,7 @@ export function ChatRoom({
                               className={cn(
                                 "inline-flex min-h-6 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] tabular-nums transition-colors",
                                 state?.selected === emoji
-                                  ? "border-line-strong bg-white/[0.08] text-fg"
+                                  ? "border-line-strong bg-[rgba(139,53,255,0.08)] text-fg"
                                   : "border-line text-muted hover:border-line-strong hover:text-fg",
                               )}
                             >
@@ -508,7 +508,7 @@ export function ChatRoom({
                             type="button"
                             onClick={() => void sendSticker(sticker)}
                             aria-label={`Send ${sticker}`}
-                            className="rounded-md px-1.5 py-1 text-xl transition-colors hover:bg-white/[0.06]"
+                            className="rounded-md px-1.5 py-1 text-xl transition-colors hover:bg-[rgba(139,53,255,0.06)]"
                           >
                             {sticker}
                           </button>

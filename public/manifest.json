@@ -1,11 +1,11 @@
 {
-  "name": "VYRON",
-  "short_name": "VYRON",
-  "description": "A social platform for conversations worth returning to.",
+  "name": "CrownRemember",
+  "short_name": "CrownRemember",
+  "description": "Remember. Relive. Forever. A community for conversations worth returning to.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#050407",
+  "theme_color": "#050407",
   "icons": [
     {
       "src": "/icon-192.png",

@@ -255,6 +255,34 @@ export const ActivityIcon = (p: IconProps) => (
     <path d="M3 12h4l2.5-7 4 14 2.5-7h5" />
   </Icon>
 );
+/** The CrownRemember crown — three points with jewel tips over a band. */
+export const CrownIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3.5 18.5 2.8 8.2l5.4 4L12 5l3.8 7.2 5.4-4-.7 10.3z" />
+    <path d="M4.5 21h15" />
+    <path d="M12 5V3.6" />
+  </Icon>
+);
+export const ZapIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M13 2.8 4.8 13.5H11l-1.2 7.7 8.4-10.7H12z" />
+  </Icon>
+);
+/** Phone + monitor: one experience, every screen size. */
+export const DevicesIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="2.8" y="4.5" width="12.5" height="9.5" rx="1.6" />
+    <path d="M6 20.8h6M9 14v6.8" />
+    <rect x="16.5" y="9.5" width="4.8" height="9.8" rx="1.4" />
+    <path d="M18.9 17.2h.01" />
+  </Icon>
+);
+export const ShieldCheckIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 3 4.5 6v6c0 4.6 3.2 7.7 7.5 9 4.3-1.3 7.5-4.4 7.5-9V6L12 3z" />
+    <path d="m9 12 2 2 4-4" />
+  </Icon>
+);
 
 /** A compact, monochrome rank mark — 3 ascending bars, filled by tier. */
 export function RankGlyph({ tier, size = 12 }: { tier: number; size?: number }) {

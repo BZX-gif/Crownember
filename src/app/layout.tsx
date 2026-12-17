@@ -12,14 +12,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://crownember.vercel.a
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: "VYRON",
+  applicationName: "CrownRemember",
   title: {
-    default: "VYRON — Conversations worth returning to",
-    template: "%s · VYRON",
+    default: "CrownRemember — Remember. Relive. Forever.",
+    template: "%s · CrownRemember",
   },
   description:
-    "VYRON is a global social platform for thoughtful conversations: a permanent forum, ephemeral rooms, and direct messages built around real people.",
-  keywords: ["social platform", "community", "forum", "discussions", "VYRON"],
+    "CrownRemember is a global community for conversations worth returning to: a permanent forum, ephemeral rooms, and direct messages built around real people.",
+  keywords: ["community", "forum", "conversations", "discussions", "CrownRemember"],
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -30,24 +30,24 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   openGraph: {
-    title: "VYRON — Conversations worth returning to",
+    title: "CrownRemember — Remember. Relive. Forever.",
     description:
-      "A global social platform for thoughtful conversations. Permanent forum, ephemeral rooms, real people.",
+      "A global community for conversations worth returning to. Permanent forum, ephemeral rooms, real people.",
     type: "website",
-    siteName: "VYRON",
+    siteName: "CrownRemember",
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
-    title: "VYRON — Conversations worth returning to",
+    title: "CrownRemember — Remember. Relive. Forever.",
     description:
-      "A global social platform for thoughtful conversations. Permanent forum, ephemeral rooms, real people.",
+      "A global community for conversations worth returning to. Permanent forum, ephemeral rooms, real people.",
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#050407",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

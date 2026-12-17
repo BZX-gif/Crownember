@@ -81,7 +81,7 @@ export function Navbar({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-ink/88 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-line bg-[#050407]/82 shadow-[0_1px_28px_rgba(139,53,255,0.09)] backdrop-blur-2xl">
         <div className="page-shell flex h-[60px] items-center justify-between gap-4">
           <Brand size={27} />
 
@@ -96,11 +96,18 @@ export function Navbar({
                   className={cn(
                     "relative rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors",
                     active
-                      ? "bg-white/[0.06] text-fg"
-                      : "text-muted hover:bg-white/[0.035] hover:text-fg",
+                      ? "bg-[rgba(139,53,255,0.14)] text-fg shadow-[inset_0_0_0_1px_rgba(181,107,255,0.22),0_0_16px_rgba(139,53,255,0.16)]"
+                      : "text-muted hover:bg-[rgba(139,53,255,0.07)] hover:text-fg",
                   )}
                 >
                   {label}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-x-3 -bottom-[3px] h-0.5 rounded-full bg-gradient-to-r from-accent to-royal shadow-[0_0_10px_rgba(139,53,255,0.85)] transition-opacity",
+                      active ? "opacity-100" : "opacity-0",
+                    )}
+                  />
                 </Link>
               );
             })}
@@ -122,7 +129,7 @@ export function Navbar({
                       ? `${user.username} account menu, ${pendingRequests} pending friend ${pendingRequests === 1 ? "request" : "requests"}`
                       : `${user.username} account menu`
                   }
-                  className="relative flex items-center gap-2 rounded-lg py-0.5 pl-1 pr-1.5 text-muted transition-colors hover:bg-white/[0.05] hover:text-fg sm:pr-2"
+                  className="relative flex items-center gap-2 rounded-lg py-0.5 pl-1 pr-1.5 text-muted transition-colors hover:bg-[rgba(139,53,255,0.09)] hover:text-fg sm:pr-2"
                 >
                   <Avatar name={user.username} size={28} dev={user.dev} avatarUrl={avatarUrlFor(user)} />
                   <span className="hidden max-w-[110px] truncate text-[13px] font-medium text-fg sm:block">
@@ -130,7 +137,7 @@ export function Navbar({
                   </span>
                   <ChevronDownIcon size={13} className="hidden sm:block" />
                   {pendingRequests > 0 && (
-                    <span className="absolute left-[22px] top-0 h-1.5 w-1.5 rounded-full bg-fg ring-2 ring-ink" />
+                    <span className="absolute left-[22px] top-0 h-1.5 w-1.5 rounded-full bg-royal shadow-[0_0_8px_rgba(181,107,255,0.9)] ring-2 ring-ink" />
                   )}
                 </button>
 
@@ -140,7 +147,7 @@ export function Navbar({
                     tabIndex={-1}
                     role="dialog"
                     aria-label="Account menu"
-                    className="animate-fade-in absolute right-0 top-[calc(100%+8px)] w-64 overflow-hidden rounded-xl border border-line-strong bg-elevated shadow-[0_24px_60px_rgba(0,0,0,0.65)] focus:outline-none"
+                    className="animate-fade-in absolute right-0 top-[calc(100%+8px)] w-64 overflow-hidden rounded-2xl border border-line-strong bg-elevated/95 shadow-[0_24px_60px_rgba(0,0,0,0.7),0_0_32px_rgba(139,53,255,0.14)] backdrop-blur-2xl focus:outline-none"
                   >
                     <div className="border-b border-line px-4 py-3.5">
                       <div className="flex items-center gap-3">
@@ -161,28 +168,28 @@ export function Navbar({
                       <Link
                         href={`/players/${encodeURIComponent(user.username)}`}
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-white/[0.05] hover:text-fg"
+                        className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-[rgba(139,53,255,0.09)] hover:text-fg"
                       >
                         <UserIcon size={15} /> Profile
                       </Link>
                       <Link
                         href="/forum/new"
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-white/[0.05] hover:text-fg"
+                        className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-[rgba(139,53,255,0.09)] hover:text-fg"
                       >
                         <PencilIcon size={15} /> New post
                       </Link>
                       <Link
                         href="/groups"
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-white/[0.05] hover:text-fg"
+                        className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-[rgba(139,53,255,0.09)] hover:text-fg"
                       >
                         <LockIcon size={15} /> Groups
                       </Link>
                       <Link
                         href="/messages"
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-white/[0.05] hover:text-fg"
+                        className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-[rgba(139,53,255,0.09)] hover:text-fg"
                       >
                         <MailIcon size={15} /> Messages
                         {pendingRequests > 0 && (
@@ -197,7 +204,7 @@ export function Navbar({
                         type="button"
                         onClick={() => void logout()}
                         disabled={busy}
-                        className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] text-muted transition-colors hover:bg-white/[0.05] hover:text-fg disabled:opacity-50"
+                        className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] text-muted transition-colors hover:bg-[rgba(139,53,255,0.09)] hover:text-fg disabled:opacity-50"
                       >
                         <LogOutIcon size={15} /> {busy ? "Signing out…" : "Sign out"}
                       </button>
@@ -218,9 +225,9 @@ export function Navbar({
                 {pathname !== "/register" && (
                   <Link
                     href="/register"
-                    className="rounded-lg bg-fg px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-white"
+                    className="rounded-lg bg-gradient-to-b from-[#A24DFF] to-[#8B35FF] px-4 py-1.5 text-[13px] font-medium text-white shadow-[0_0_18px_rgba(139,53,255,0.42)] transition-all hover:from-[#B56BFF] hover:to-[#933DFF] hover:shadow-[0_0_26px_rgba(139,53,255,0.55)] active:scale-[0.98]"
                   >
-                    Join VYRON
+                    Get Started
                   </Link>
                 )}
               </div>
@@ -233,7 +240,7 @@ export function Navbar({
       <nav
         aria-label="Primary mobile"
         data-mobile-tabbar
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-[#0D0815]/92 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_32px_rgba(139,53,255,0.1)] backdrop-blur-2xl md:hidden"
       >
         {/* Six destinations: the tab bar stays a grid so each target keeps a
             comfortable width on a 360px phone. */}
@@ -247,7 +254,7 @@ export function Navbar({
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative flex min-h-[56px] flex-col items-center justify-center gap-1 pb-2.5 pt-2 text-[11px] font-medium leading-none tracking-[0.01em] transition-colors",
-                  active ? "text-fg" : "text-subtle hover:text-muted",
+                  active ? "text-royal" : "text-subtle hover:text-muted",
                 )}
               >
                 <Icon size={20} />
@@ -255,8 +262,8 @@ export function Navbar({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-x-[30%] top-0 h-px rounded-full transition-colors",
-                    active ? "bg-fg" : "bg-transparent",
+                    "absolute inset-x-[30%] top-0 h-0.5 rounded-full transition-all",
+                    active ? "bg-gradient-to-r from-accent to-royal shadow-[0_0_10px_rgba(139,53,255,0.8)]" : "bg-transparent",
                   )}
                 />
               </Link>
