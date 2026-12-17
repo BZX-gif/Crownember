@@ -33,8 +33,8 @@ const PERMISSION_LABELS: Record<string, string> = {
 };
 
 const ROLE_STYLES = {
-  owner: "border-line-strong bg-white/[0.08] text-fg",
-  admin: "border-line bg-white/[0.04] text-muted",
+  owner: "border-line-strong bg-[rgba(255,61,110,0.08)] text-fg",
+  admin: "border-line bg-[rgba(255,61,110,0.04)] text-muted",
   member: "border-line bg-transparent text-subtle",
 } as const;
 
@@ -195,7 +195,7 @@ export function GroupMemberRow({
                       htmlFor={id}
                       className={cn(
                         "flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5 transition-colors",
-                        checked ? "border-line-strong bg-white/[0.05]" : "border-line hover:border-line-strong/70",
+                        checked ? "border-line-strong bg-[rgba(255,61,110,0.05)]" : "border-line hover:border-line-strong/70",
                       )}
                     >
                       <input

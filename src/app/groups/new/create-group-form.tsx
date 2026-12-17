@@ -112,7 +112,7 @@ export function CreateGroupForm({ freeMemberLimit }: { freeMemberLimit: number }
             onClick={() => fileRef.current?.click()}
             aria-label={picture ? "Change group picture" : "Add a group picture"}
             title={picture ? "Change group picture" : "Add a group picture"}
-            className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border border-line-strong bg-elevated text-muted transition-colors hover:bg-white/[0.12] hover:text-fg"
+            className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border border-line-strong bg-elevated text-muted transition-colors hover:bg-[rgba(255,61,110,0.12)] hover:text-fg"
           >
             <PencilIcon size={12} />
           </button>

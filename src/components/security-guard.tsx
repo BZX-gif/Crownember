@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * VYRON Guard — honest client-side hygiene, not a false promise.
+ * BlazeZoneX Guard — honest client-side hygiene, not a false promise.
  *
  * What it does:
  * - Signs the console for anyone poking around (fun, harmless).
@@ -23,7 +23,7 @@ import { useEffect } from "react";
 export function SecurityGuard() {
   useEffect(() => {
     console.log(
-      "%c✨ VYRON",
+      "%c✨ BlazeZoneX",
       "color:#fff;font-size:22px;font-weight:900;font-style:italic;",
     );
     console.log(

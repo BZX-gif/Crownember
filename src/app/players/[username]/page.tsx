@@ -33,12 +33,12 @@ export async function generateMetadata({
   if (!member) return { title: "Member not found" };
   const description =
     member.bio?.trim() ||
-    `Profile and conversations from ${member.username} on VYRON.`;
+    `Profile and conversations from ${member.username} on BlazeZoneX.`;
   return {
     title: member.username,
     description,
     openGraph: {
-      title: `${member.username} · VYRON`,
+      title: `${member.username} · BlazeZoneX`,
       description,
       type: "profile",
       url: `/players/${encodeURIComponent(member.username)}`,
@@ -218,7 +218,7 @@ export default async function ProfilePage({
                   : `${profile.xp.toLocaleString()} XP · highest tier`}
               </span>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[rgba(255,61,110,0.07)]">
               <div
                 className="h-full rounded-full bg-fg/80"
                 style={{ width: `${Math.max(2, rank.progress * 100)}%` }}
@@ -227,7 +227,7 @@ export default async function ProfilePage({
             <p className="mt-2 text-[11px] text-subtle">
               {rank.nextMinXp !== null
                 ? `${Math.max(0, rank.nextMinXp - profile.xp).toLocaleString()} XP to ${getRank(rank.nextMinXp).name}.`
-                : "The highest reputation tier on VYRON."}
+                : "The highest reputation tier on BlazeZoneX."}
             </p>
           </div>
 
@@ -269,7 +269,7 @@ export default async function ProfilePage({
           {isSelf && (
             <Link
               href="/forum/new"
-              className="tap-target inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-muted transition-colors hover:bg-white/[0.04] hover:text-fg"
+              className="tap-target inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-muted transition-colors hover:bg-[rgba(255,61,110,0.04)] hover:text-fg"
             >
               <PencilIcon size={13} /> New post
             </Link>

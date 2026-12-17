@@ -255,6 +255,73 @@ export const ActivityIcon = (p: IconProps) => (
     <path d="M3 12h4l2.5-7 4 14 2.5-7h5" />
   </Icon>
 );
+/** The BlazeZoneX crown — three points with jewel tips over a band. */
+export const CrownIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3.5 18.5 2.8 8.2l5.4 4L12 5l3.8 7.2 5.4-4-.7 10.3z" />
+    <path d="M4.5 21h15" />
+    <path d="M12 5V3.6" />
+  </Icon>
+);
+export const ZapIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M13 2.8 4.8 13.5H11l-1.2 7.7 8.4-10.7H12z" />
+  </Icon>
+);
+/** Phone + monitor: one experience, every screen size. */
+export const DevicesIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="2.8" y="4.5" width="12.5" height="9.5" rx="1.6" />
+    <path d="M6 20.8h6M9 14v6.8" />
+    <rect x="16.5" y="9.5" width="4.8" height="9.8" rx="1.4" />
+    <path d="M18.9 17.2h.01" />
+  </Icon>
+);
+export const ShieldCheckIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 3 4.5 6v6c0 4.6 3.2 7.7 7.5 9 4.3-1.3 7.5-4.4 7.5-9V6L12 3z" />
+    <path d="m9 12 2 2 4-4" />
+  </Icon>
+);
+/** A bloom shaped out of code glyphs around a "</>" heart. */
+export const FlowerIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <g
+      fontFamily="ui-monospace, Menlo, monospace"
+      fontWeight="700"
+      textAnchor="middle"
+      dominantBaseline="central"
+      fill="currentColor"
+      stroke="none"
+    >
+      {["<", ">", "/", "{", "}", "0", "1", "✿"].map((glyph, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        const x = 12 + 6.8 * Math.cos(a);
+        const y = 12 + 6.8 * Math.sin(a);
+        return (
+          <text
+            key={i}
+            x={x}
+            y={y}
+            fontSize="4.6"
+            transform={`rotate(${(a * 180) / Math.PI + 90} ${x} ${y})`}
+          >
+            {glyph}
+          </text>
+        );
+      })}
+      <text x="12" y="12.4" fontSize="5.4">
+        {"</>"}
+      </text>
+    </g>
+  </Icon>
+);
+export const FlameIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 3c1 3.2-.6 4.8-2 6.4C8.6 11 8 12.4 8 14a4.5 4.5 0 0 0 9 0c0-1.6-.8-2.8-1.8-4.2-.5 1-1.1 1.7-2 2.2.3-3-.2-6.4-1.2-9z" />
+    <path d="M12 21.5a2.6 2.6 0 0 1-2.6-2.6c0-1.5 1.3-2.3 2.6-3.9 1.3 1.6 2.6 2.4 2.6 3.9A2.6 2.6 0 0 1 12 21.5z" />
+  </Icon>
+);
 
 /** A compact, monochrome rank mark — 3 ascending bars, filled by tier. */
 export function RankGlyph({ tier, size = 12 }: { tier: number; size?: number }) {

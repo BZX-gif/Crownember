@@ -88,7 +88,7 @@ export function GroupInvitationInbox({ invitations }: { invitations: InboxInvita
                 {" · "}expires {formatDate(invitation.expiresAt)}
               </p>
               {invitation.message && (
-                <p className="mt-1.5 line-clamp-2 rounded-lg border border-line bg-white/[0.02] px-2.5 py-1.5 text-xs leading-relaxed text-muted wrap-anywhere">
+                <p className="mt-1.5 line-clamp-2 rounded-lg border border-line bg-[rgba(255,61,110,0.02)] px-2.5 py-1.5 text-xs leading-relaxed text-muted wrap-anywhere">
                   {invitation.message.slice(0, MAX_INVITATION_MESSAGE)}
                 </p>
               )}

@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
 /* ============================================================
-   VYRON design tokens
-   One restrained system: deep ink, charcoal surfaces, crisp white,
-   controlled grey. No decorative gradients, no glow, no gaming hue.
+   BlazeZoneX design tokens
+   Complete black canvas (#000000). Surfaces are near-black,
+   borders are faint white, and the only colour in the system
+   comes from the flowers: hot bloom pink (#FF3D6E) melting
+   into flame orange (#FF8A3D). Petals drift over everything.
    ============================================================ */
 @theme {
-  --color-ink: #050505;
-  --color-panel: #0a0a0b;
-  --color-raised: #101012;
-  --color-elevated: #17171a;
-  --color-line: #232327;
-  --color-line-strong: #34343a;
-  --color-fg: #f4f4f5;
-  --color-muted: #a1a1aa;
-  --color-subtle: #8b8b95;
+  --color-ink: #000000;
+  --color-panel: #070707;
+  --color-raised: #0d0d0d;
+  --color-elevated: #141414;
+  --color-line: rgba(255, 255, 255, 0.12);
+  --color-line-strong: rgba(255, 255, 255, 0.26);
+  --color-fg: #fafafa;
+  --color-muted: #b8b8b8;
+  --color-subtle: #8f8f8f;
+  --color-accent: #ff3d6e;
+  --color-royal: #ff8a3d;
   --color-success: #6ee7b7;
   --color-danger: #fda4af;
-  --color-info: #a5b4fc;
+  --color-info: #ffb03d;
 
-  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text",
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 }
@@ -40,7 +45,7 @@ html {
 }
 
 body {
-  background-color: var(--color-ink);
+  background-color: #000000;
   -webkit-tap-highlight-color: transparent;
   color: var(--color-fg);
   font-family: var(--font-sans);
@@ -51,12 +56,12 @@ body {
 }
 
 ::selection {
-  background-color: rgba(244, 244, 245, 0.95);
-  color: #050505;
+  background-color: rgba(255, 61, 110, 0.9);
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline: 2px solid rgba(255, 138, 61, 0.9);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -73,9 +78,15 @@ body {
 @layer components {
   .page-shell {
     width: 100%;
-    max-width: 72rem;
+    max-width: 76rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .page-shell {
+      padding-inline: 2rem;
+    }
   }
 
   .eyebrow {
@@ -85,16 +96,20 @@ body {
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--color-subtle);
+    color: var(--color-royal);
   }
 
   .surface {
-    background-color: var(--color-panel);
+    background:
+      linear-gradient(165deg, rgba(255, 61, 110, 0.05), rgba(0, 0, 0, 0) 46%),
+      var(--color-panel);
     border: 1px solid var(--color-line);
   }
 
   .surface-raised {
-    background-color: var(--color-raised);
+    background:
+      linear-gradient(165deg, rgba(255, 138, 61, 0.05), rgba(0, 0, 0, 0) 46%),
+      var(--color-raised);
     border: 1px solid var(--color-line);
   }
 
@@ -110,10 +125,28 @@ body {
     text-wrap: balance;
   }
 
+  /* Flame-to-bloom gradient text for brand highlights. */
+  .text-gradient-royal {
+    background: linear-gradient(94deg, #ff3d6e 0%, #ff6a3d 52%, #ffb03d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Dark glass card on pure black, lit faintly by bloom pink. */
+  .glass-card {
+    background:
+      linear-gradient(160deg, rgba(255, 61, 110, 0.07), rgba(0, 0, 0, 0.55) 52%),
+      rgba(7, 7, 7, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
   .prose-body {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    color: #d4d4d8;
+    color: #e3e3e3;
     font-size: 0.9375rem;
     line-height: 1.75;
     text-wrap: pretty;
@@ -131,16 +164,13 @@ body {
     transition: background-color 140ms ease;
   }
   .row-hover:hover {
-    background-color: rgba(255, 255, 255, 0.025);
+    background-color: rgba(255, 61, 110, 0.045);
   }
 
   .avatar-initials::before {
     content: attr(data-initials);
   }
 
-  /* Compact inline controls stay visually small but remain comfortable to
-     tap: the pseudo-element extends the hit area to 44px without moving
-     anything on the page. */
   .tap-target {
     position: relative;
   }
@@ -160,7 +190,7 @@ body {
    ============================================================ */
 .nice-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  scrollbar-color: rgba(255, 138, 61, 0.3) transparent;
 }
 .nice-scroll::-webkit-scrollbar {
   width: 8px;
@@ -170,15 +200,17 @@ body {
   background: transparent;
 }
 .nice-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 138, 61, 0.26);
   border-radius: 9999px;
 }
 .nice-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 61, 110, 0.45);
 }
 
 /* ============================================================
-   Minimal motion — feedback only, never decoration
+   Motion — flowers revealing themselves.
+   Blooms scale-and-unfurl, mandalas rotate slowly, petals
+   (canvas) drift. Everything stops under reduced-motion.
    ============================================================ */
 @keyframes vyron-fade {
   from {
@@ -194,6 +226,101 @@ body {
   animation: vyron-fade 160ms ease-out both;
 }
 
+/* Scroll reveal. */
+@keyframes crown-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: crown-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A flower revealing itself: from a tight bud (scale 0, wound
+   -70deg) unfurling open with a soft overshoot. */
+@keyframes bloom-unfurl {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-70deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+.bloom-in {
+  animation: bloom-unfurl 900ms cubic-bezier(0.34, 1.4, 0.44, 1) both;
+  transform-origin: center;
+}
+
+/* Click-burst bloom: unfurls fast, then withers away. */
+@keyframes bloom-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(-90deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15) rotate(14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(28deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58%) scale(0.55) rotate(48deg);
+  }
+}
+.bloom-burst {
+  animation: bloom-burst 950ms ease-out both;
+}
+
+@keyframes bloom-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-bloom-spin {
+  animation: bloom-spin 42s linear infinite;
+}
+
+@keyframes bloom-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.animate-bloom-spin-rev {
+  animation: bloom-spin-rev 58s linear infinite;
+}
+
+@keyframes bloom-breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.07);
+  }
+}
+.animate-bloom-breathe {
+  animation: bloom-breathe 6s ease-in-out infinite;
+}
+
 @keyframes vyron-skeleton {
   0%,
   100% {
@@ -204,7 +331,7 @@ body {
   }
 }
 .skeleton {
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   animation: vyron-skeleton 1.6s ease-in-out infinite;
 }
@@ -217,8 +344,8 @@ body {
 .spinner {
   width: 1rem;
   height: 1rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.24);
-  border-top-color: #fff;
+  border: 1.5px solid rgba(255, 138, 61, 0.28);
+  border-top-color: #ff8a3d;
   border-radius: 50%;
   animation: vyron-spin 700ms linear infinite;
 }
@@ -261,9 +388,21 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-fade-in {
+  .animate-fade-in,
+  .animate-bloom-spin,
+  .animate-bloom-spin-rev,
+  .animate-bloom-breathe {
+    animation: none;
+  }
+  .bloom-in,
+  .bloom-burst {
     animation: none;
     opacity: 1;
-    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+  }
+  .reveal.is-visible {
+    animation: none;
   }
 }

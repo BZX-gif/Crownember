@@ -60,7 +60,7 @@ export function VaultGate({
             Sign in
           </Link>
           <Link href="/register" className={buttonClass("primary", "md")}>
-            Join VYRON
+            Join BlazeZoneX
           </Link>
         </div>
       </div>

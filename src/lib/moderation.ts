@@ -109,7 +109,7 @@ export function gateVerdict(user: UserRow): AbuseVerdict | null {
       ok: false,
       code: "BANNED_PERM",
       error:
-        "☠️ You were warned. You have been exiled from VYRON — permanently. No appeals. No mercy.",
+        "☠️ You were warned. You have been exiled from BlazeZoneX — permanently. No appeals. No mercy.",
     };
   }
   if (user.mutedUntil && user.mutedUntil.getTime() > Date.now()) {
@@ -200,6 +200,6 @@ export async function enforceAbuseRule(
     ok: false,
     code: "BANNED_PERM",
     error:
-      "☠️ You were warned. You have been exiled from VYRON — permanently. No appeals. No mercy.",
+      "☠️ You were warned. You have been exiled from BlazeZoneX — permanently. No appeals. No mercy.",
   };
 }

@@ -36,7 +36,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
   if (!Number.isInteger(groupId) || groupId <= 0) notFound();
 
   // The single authorization door. A non-member, a signed-out visitor and a
-  // guessed id all land on VYRON's ordinary 404 — the same page a deleted group
+  // guessed id all land on BlazeZoneX's ordinary 404 — the same page a deleted group
   // gets, so nothing about existence is disclosed.
   const access = await requireGroupPage({ groupId, permission: "viewContent" });
 

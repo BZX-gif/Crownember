@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "People",
-  description: "The VYRON community, ranked by contribution and appreciation.",
+  description: "The BlazeZoneX community, ranked by contribution and appreciation.",
 };
 
 export default async function PlayersPage() {

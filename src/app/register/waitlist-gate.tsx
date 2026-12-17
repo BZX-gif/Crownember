@@ -51,7 +51,7 @@ export function WaitlistGate({
   }
 
   return (
-    <div id="waitlist" className="mt-6 rounded-xl border border-line bg-panel p-6 sm:p-7 lg:mt-0">
+    <div id="waitlist" className="mt-6 glass-card rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_36px_rgba(255,61,110,0.12)] p-6 sm:p-7 lg:mt-0">
       <div>
         <p className="eyebrow">Waitlist</p>
         <h1 className="display-title mt-2 text-2xl text-fg">Founding seats are full</h1>

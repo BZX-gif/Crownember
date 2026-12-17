@@ -115,7 +115,7 @@ export function ConfirmDialog({
             className={
               danger
                 ? "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-danger/30 bg-danger/[0.07] text-danger"
-                : "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-white/[0.04] text-muted"
+                : "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-[rgba(255,61,110,0.04)] text-muted"
             }
           >
             <AlertIcon size={15} />

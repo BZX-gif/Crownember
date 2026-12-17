@@ -174,7 +174,7 @@ async function main() {
 
   const chatSeed: Array<{ room: number; user: number; text: string; m: number }> = [
     // room 0 = Global Chat, room 1 = Community Corner (room 2 = The Vault stays silent)
-    { room: 0, user: 0, text: "Yo VYRON! Who's up for a late-night discussion? 💭", m: 55 },
+    { room: 0, user: 0, text: "Yo BlazeZoneX! Who's up for a late-night discussion? 💭", m: 55 },
     { room: 0, user: 2, text: "Just shipped a new feature last night. Feels good! 🚀", m: 50 },
     { room: 0, user: 1, text: "Love the energy here. Welcome to the club ✨", m: 47 },
     { room: 0, user: 3, text: "The new design system is coming together beautifully", m: 41 },
@@ -340,13 +340,13 @@ async function main() {
     {
       user: 6,
       category: "general",
-      title: "Welcome to VYRON! Introduce yourself 🎉",
+      title: "Welcome to BlazeZoneX! Introduce yourself 🎉",
       content:
         "New home base for thoughtful conversations! Drop a comment: your name, what you do, what you're building, and what brought you here. Let's build this community into the most meaningful corner of the internet. ✨",
       m: 900,
       likes: 67,
       replies: [
-        { user: 0, text: "Alex, SF. Product designer → founder. Building VYRON. Glad to be here!", m: 880 },
+        { user: 0, text: "Alex, SF. Product designer → founder. Building BlazeZoneX. Glad to be here!", m: 880 },
         { user: 7, text: "Emma, NYC. Teacher + curriculum designer. Mostly observing but learning fast 📚", m: 860 },
         { user: 2, text: "Marcus, Austin. Full-stack engineer. Here for the showcase events 🚀", m: 840 },
         { user: 3, text: "Priya, London. Creative strategist. Brand + systems. Let's connect 💫", m: 820 },

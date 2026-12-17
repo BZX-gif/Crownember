@@ -40,8 +40,8 @@ export function excerpt(text: string, max = 220): string {
   return `${cut.slice(0, lastSpace > max * 0.6 ? lastSpace : max).trimEnd()}…`;
 }
 
-/** Neutral graphite palette — VYRON does not tint identities by hue. */
-const AVATAR_COLORS = ["#27272a", "#303033", "#3a3a3f", "#44444a"];
+/** Deep purple-graphite palette — identities stay monochrome, tinted by the brand. */
+const AVATAR_COLORS = ["#2b0a14", "#3a0e1e", "#471326", "#1F0810"];
 
 export function colorForName(name: string): string {
   let h = 0;

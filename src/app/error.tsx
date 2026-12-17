@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { Button, buttonClass } from "@/components/primitives";
+import { Bloom } from "@/components/flower";
 
 export default function GlobalError({
   error,
@@ -12,12 +13,13 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("VYRON page error:", error);
+    console.error("BlazeZoneX page error:", error);
   }, [error]);
 
   return (
     <div className="flex min-h-[calc(100dvh_-_3.75rem)] items-center justify-center px-5 py-16">
       <div className="w-full max-w-md rounded-xl border border-line bg-panel p-8">
+        <Bloom size={56} variant="flame" className="mb-5" />
         <p className="eyebrow">Something went wrong</p>
         <h1 className="display-title mt-2 text-2xl text-fg">
           This page could not load

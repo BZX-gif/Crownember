@@ -24,14 +24,14 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon" | "icon-sm";
 
 const BUTTON_BASE =
-  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-40";
+  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-all duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 disabled:active:scale-100";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-fg text-ink shadow-[0_1px_0_rgba(255,255,255,0.18)_inset] hover:bg-white active:bg-[#e7e7e9]",
+    "bg-gradient-to-b from-[#FF6A3D] to-[#FF3D6E] text-white shadow-[0_0_22px_rgba(255,61,110,0.38),0_1px_0_rgba(255,255,255,0.22)_inset] hover:from-[#FF8A3D] hover:to-[#FF4D5E] hover:shadow-[0_0_30px_rgba(255,61,110,0.5),0_1px_0_rgba(255,255,255,0.22)_inset] active:from-[#FF3D6E] active:to-[#E62E5C]",
   secondary:
-    "border border-line bg-white/[0.035] text-fg hover:border-line-strong hover:bg-white/[0.065] active:bg-white/[0.045]",
-  ghost: "text-muted hover:bg-white/[0.05] hover:text-fg active:bg-white/[0.03]",
+    "border border-line bg-[rgba(255,61,110,0.06)] text-fg backdrop-blur-sm hover:border-line-strong hover:bg-[rgba(255,61,110,0.11)] hover:shadow-[0_0_18px_rgba(255,61,110,0.18)] active:bg-[rgba(255,61,110,0.08)]",
+  ghost: "text-muted hover:bg-[rgba(255,61,110,0.08)] hover:text-fg active:bg-[rgba(255,61,110,0.05)]",
   danger:
     "border border-danger/30 bg-danger/[0.06] text-danger hover:border-danger/50 hover:bg-danger/10 active:bg-danger/[0.08]",
 };
@@ -131,7 +131,7 @@ export function IconButton({
 }
 
 export const inputClass =
-  "h-11 w-full rounded-lg border border-line bg-raised px-3.5 text-sm text-fg placeholder:text-subtle/70 transition-colors hover:border-line-strong/70 focus:border-line-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-white/[0.08] disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger/50";
+  "h-11 w-full rounded-lg border border-line bg-raised/80 px-3.5 text-sm text-fg placeholder:text-subtle/70 transition-all hover:border-line-strong/70 focus:border-royal/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:shadow-[0_0_16px_rgba(255,61,110,0.22)] disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-danger/50";
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(inputClass, className)} {...props} />;
@@ -195,7 +195,7 @@ export function Surface({
   as?: "div" | "section" | "article" | "aside";
 }) {
   return (
-    <Tag className={cn("rounded-xl border border-line bg-panel", className)}>
+    <Tag className={cn("surface rounded-2xl shadow-[0_18px_50px_rgba(0,0,0,0.35)]", className)}>
       {children}
     </Tag>
   );
@@ -250,7 +250,7 @@ export function Chip({
     <span
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium leading-5",
-        tone === "default" && "border border-line bg-white/[0.04] text-muted",
+        tone === "default" && "border border-line bg-[rgba(255,61,110,0.07)] text-muted",
         tone === "outline" && "border border-line-strong text-fg",
         tone === "muted" && "text-subtle",
         className,
@@ -318,12 +318,12 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-dashed border-line px-6 py-12 text-center",
+        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-line-strong/60 bg-[rgba(255,61,110,0.03)] px-6 py-12 text-center",
         className,
       )}
     >
       {icon && (
-        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.03] text-muted">
+        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-[rgba(255,61,110,0.09)] text-royal shadow-[0_0_18px_rgba(255,61,110,0.2)]">
           {icon}
         </div>
       )}
@@ -350,7 +350,7 @@ export function Notice({
         "rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed",
         variant === "error" && "border-danger/25 bg-danger/[0.06] text-danger",
         variant === "success" && "border-success/25 bg-success/[0.05] text-success",
-        variant === "info" && "border-line bg-white/[0.03] text-muted",
+        variant === "info" && "border-line bg-[rgba(255,61,110,0.06)] text-muted",
         className,
       )}
     >

@@ -59,7 +59,7 @@ export function Avatar({
       aria-label={decorative ? undefined : `${name}'s profile picture`}
     >
       <div
-        className="relative flex select-none items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#1c1c1f] font-medium text-fg"
+        className="relative flex select-none items-center justify-center overflow-hidden rounded-full border border-line-strong/60 bg-gradient-to-br from-[#14060B] to-[#0A0507] font-medium text-fg shadow-[inset_0_1px_0_rgba(255,138,61,0.14)]"
         style={{
           width: size,
           height: size,
@@ -89,9 +89,9 @@ export function Avatar({
       </div>
       {dev && (
         <span
-          className="absolute -bottom-0.5 -right-0.5 flex h-[15px] w-[15px] items-center justify-center rounded-full border border-[#3a3a3f] bg-[#0a0a0b] text-white"
-          title="VYRON builder"
-          aria-label="VYRON builder"
+          className="absolute -bottom-0.5 -right-0.5 flex h-[15px] w-[15px] items-center justify-center rounded-full border border-line-strong bg-panel text-royal"
+          title="BlazeZoneX builder"
+          aria-label="BlazeZoneX builder"
         >
           <DevGlyph size={9} />
         </span>

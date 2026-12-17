@@ -46,7 +46,7 @@ export async function generateMetadata({
     title,
     description: description || undefined,
     openGraph: {
-      title: `${title} · VYRON`,
+      title: `${title} · BlazeZoneX`,
       description: description || undefined,
       type: "article",
       url: `/forum/${topicId}`,
@@ -163,7 +163,7 @@ export default async function TopicPage({
             />
             <Link
               href="#composer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm text-muted transition-colors hover:bg-white/[0.05] hover:text-fg"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm text-muted transition-colors hover:bg-[rgba(255,61,110,0.05)] hover:text-fg"
             >
               <ReplyIcon size={15} /> Reply
             </Link>

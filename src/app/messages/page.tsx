@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Messages",
-  description: "Private conversation between VYRON members.",
+  description: "Private conversation between BlazeZoneX members.",
 };
 
 export default async function MessagesPage() {
@@ -47,7 +47,7 @@ export default async function MessagesPage() {
                 Sign in
               </Link>
               <Link href="/register" className={buttonClass("primary", "md")}>
-                Join VYRON
+                Join BlazeZoneX
               </Link>
             </div>
           </div>

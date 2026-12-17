@@ -60,7 +60,7 @@ export function Replies({
             </Link>{" "}
             or{" "}
             <Link href="/register" className="font-medium text-fg hover:underline">
-              join VYRON
+              join BlazeZoneX
             </Link>{" "}
             to add your reply to this conversation.
           </div>
