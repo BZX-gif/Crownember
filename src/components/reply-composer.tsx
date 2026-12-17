@@ -49,7 +49,7 @@ export function ReplyComposer({
         </Link>{" "}
         or{" "}
         <Link href="/register" className="font-medium text-fg hover:underline">
-          join CrownRemember
+          join BlazeZoneX
         </Link>{" "}
         to reply.
       </div>

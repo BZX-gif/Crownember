@@ -89,7 +89,7 @@ export function NewTopicForm() {
               aria-pressed={category === c.slug}
               className={
                 category === c.slug
-                  ? "inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-[rgba(139,53,255,0.07)] px-3 py-1.5 text-xs font-medium text-fg"
+                  ? "inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-[rgba(255,61,110,0.07)] px-3 py-1.5 text-xs font-medium text-fg"
                   : "inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-fg"
               }
             >

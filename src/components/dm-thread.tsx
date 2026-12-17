@@ -275,7 +275,7 @@ export function DmThread({
                           className={cn(
                             "rounded-xl border px-3.5 py-2.5",
                             message.mine
-                              ? "border-line-strong bg-[rgba(139,53,255,0.07)] text-fg"
+                              ? "border-line-strong bg-[rgba(255,61,110,0.07)] text-fg"
                               : "border-line bg-panel text-[#e4e4e7]",
                           )}
                         >
@@ -297,7 +297,7 @@ export function DmThread({
                           }
                           aria-label="Message actions"
                           aria-expanded={actionsOpen}
-                          className="tap-target flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-subtle opacity-0 transition-opacity hover:bg-[rgba(139,53,255,0.06)] hover:text-fg focus-visible:opacity-100 focus:opacity-100 group-hover:opacity-100"
+                          className="tap-target flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-subtle opacity-0 transition-opacity hover:bg-[rgba(255,61,110,0.06)] hover:text-fg focus-visible:opacity-100 focus:opacity-100 group-hover:opacity-100"
                         >
                           <ReplyIcon size={13} />
                         </button>
@@ -315,7 +315,7 @@ export function DmThread({
                             type="button"
                             role="menuitem"
                             onClick={() => startReply(message)}
-                            className="flex h-8 items-center gap-1.5 rounded px-2.5 text-xs text-fg transition-colors hover:bg-[rgba(139,53,255,0.07)]"
+                            className="flex h-8 items-center gap-1.5 rounded px-2.5 text-xs text-fg transition-colors hover:bg-[rgba(255,61,110,0.07)]"
                           >
                             <ReplyIcon size={12} /> Reply
                           </button>
@@ -324,7 +324,7 @@ export function DmThread({
                               type="button"
                               role="menuitem"
                               onClick={() => startEdit(message)}
-                              className="flex h-8 items-center gap-1.5 rounded px-2.5 text-xs text-fg transition-colors hover:bg-[rgba(139,53,255,0.07)]"
+                              className="flex h-8 items-center gap-1.5 rounded px-2.5 text-xs text-fg transition-colors hover:bg-[rgba(255,61,110,0.07)]"
                             >
                               <PencilIcon size={12} /> Edit
                             </button>
@@ -422,7 +422,7 @@ function ThreadHeader({ other }: { other: PublicUser }) {
         <Link
           href="/messages"
           aria-label="Back to messages"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-[rgba(139,53,255,0.05)] hover:text-fg"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-[rgba(255,61,110,0.05)] hover:text-fg"
         >
           <ArrowLeftIcon size={18} />
         </Link>

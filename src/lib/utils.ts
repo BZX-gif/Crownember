@@ -41,7 +41,7 @@ export function excerpt(text: string, max = 220): string {
 }
 
 /** Deep purple-graphite palette — identities stay monochrome, tinted by the brand. */
-const AVATAR_COLORS = ["#2a1650", "#331a5e", "#3d2166", "#241243"];
+const AVATAR_COLORS = ["#2b0a14", "#3a0e1e", "#471326", "#1F0810"];
 
 export function colorForName(name: string): string {
   let h = 0;

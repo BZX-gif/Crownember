@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Groups",
-  description: "Your private groups on CrownRemember.",
+  description: "Your private groups on BlazeZoneX.",
   // Private surfaces are never indexed, and their titles must not leak into a
   // search result or a browser history preview beyond the member's own device.
   robots: { index: false, follow: false },
@@ -95,7 +95,7 @@ async function GroupsListSection({ userId }: { userId: number }) {
                       className={cn(
                         "inline-flex h-5 shrink-0 items-center rounded-full border px-1.5 text-[11px] font-medium",
                         group.role === "owner"
-                          ? "border-line-strong bg-[rgba(139,53,255,0.08)] text-fg"
+                          ? "border-line-strong bg-[rgba(255,61,110,0.08)] text-fg"
                           : "border-line text-subtle",
                       )}
                     >
@@ -154,7 +154,7 @@ export default async function GroupsPage() {
               Sign in
             </Link>
             <Link href="/register" className={buttonClass("primary", "md")}>
-              Join CrownRemember
+              Join BlazeZoneX
             </Link>
           </div>
         </div>

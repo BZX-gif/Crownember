@@ -255,7 +255,7 @@ export const ActivityIcon = (p: IconProps) => (
     <path d="M3 12h4l2.5-7 4 14 2.5-7h5" />
   </Icon>
 );
-/** The CrownRemember crown — three points with jewel tips over a band. */
+/** The BlazeZoneX crown — three points with jewel tips over a band. */
 export const CrownIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M3.5 18.5 2.8 8.2l5.4 4L12 5l3.8 7.2 5.4-4-.7 10.3z" />
@@ -281,6 +281,23 @@ export const ShieldCheckIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M12 3 4.5 6v6c0 4.6 3.2 7.7 7.5 9 4.3-1.3 7.5-4.4 7.5-9V6L12 3z" />
     <path d="m9 12 2 2 4-4" />
+  </Icon>
+);
+/** A simple five-petal bloom. */
+export const FlowerIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="7.6" r="3.4" />
+    <circle cx="16.5" cy="11" r="3.4" />
+    <circle cx="14.8" cy="16.2" r="3.4" />
+    <circle cx="9.2" cy="16.2" r="3.4" />
+    <circle cx="7.5" cy="11" r="3.4" />
+    <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+  </Icon>
+);
+export const FlameIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 3c1 3.2-.6 4.8-2 6.4C8.6 11 8 12.4 8 14a4.5 4.5 0 0 0 9 0c0-1.6-.8-2.8-1.8-4.2-.5 1-1.1 1.7-2 2.2.3-3-.2-6.4-1.2-9z" />
+    <path d="M12 21.5a2.6 2.6 0 0 1-2.6-2.6c0-1.5 1.3-2.3 2.6-3.9 1.3 1.6 2.6 2.4 2.6 3.9A2.6 2.6 0 0 1 12 21.5z" />
   </Icon>
 );
 

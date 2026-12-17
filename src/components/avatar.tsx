@@ -59,7 +59,7 @@ export function Avatar({
       aria-label={decorative ? undefined : `${name}'s profile picture`}
     >
       <div
-        className="relative flex select-none items-center justify-center overflow-hidden rounded-full border border-line-strong/60 bg-gradient-to-br from-[#221133] to-[#120A1E] font-medium text-fg shadow-[inset_0_1px_0_rgba(181,107,255,0.14)]"
+        className="relative flex select-none items-center justify-center overflow-hidden rounded-full border border-line-strong/60 bg-gradient-to-br from-[#14060B] to-[#0A0507] font-medium text-fg shadow-[inset_0_1px_0_rgba(255,138,61,0.14)]"
         style={{
           width: size,
           height: size,
@@ -90,8 +90,8 @@ export function Avatar({
       {dev && (
         <span
           className="absolute -bottom-0.5 -right-0.5 flex h-[15px] w-[15px] items-center justify-center rounded-full border border-line-strong bg-panel text-royal"
-          title="CrownRemember builder"
-          aria-label="CrownRemember builder"
+          title="BlazeZoneX builder"
+          aria-label="BlazeZoneX builder"
         >
           <DevGlyph size={9} />
         </span>

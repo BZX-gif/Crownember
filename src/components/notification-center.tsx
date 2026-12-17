@@ -244,14 +244,14 @@ export function NotificationBell({ user }: { user: PublicUser | null }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         className={cn(
-          "relative flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-[rgba(139,53,255,0.05)] hover:text-fg",
-          open ? "bg-[rgba(139,53,255,0.06)] text-fg" : "text-muted",
+          "relative flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-[rgba(255,61,110,0.05)] hover:text-fg",
+          open ? "bg-[rgba(255,61,110,0.06)] text-fg" : "text-muted",
         )}
       >
         <BellIcon size={17} />
         {unread > 0 && (
           <span
-            className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-royal shadow-[0_0_8px_rgba(181,107,255,0.9)] ring-2 ring-ink"
+            className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-royal shadow-[0_0_8px_rgba(255,138,61,0.9)] ring-2 ring-ink"
             aria-hidden="true"
           />
         )}
@@ -328,8 +328,8 @@ export function NotificationBell({ user }: { user: PublicUser | null }) {
                       href={item.href}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        "flex gap-3 px-4 py-3 transition-colors hover:bg-[rgba(139,53,255,0.03)]",
-                        item.unread && "bg-[rgba(139,53,255,0.025)]",
+                        "flex gap-3 px-4 py-3 transition-colors hover:bg-[rgba(255,61,110,0.03)]",
+                        item.unread && "bg-[rgba(255,61,110,0.025)]",
                       )}
                     >
                       <span
@@ -382,7 +382,7 @@ export function NotificationBell({ user }: { user: PublicUser | null }) {
                   "tap-target relative h-[18px] w-8 rounded-full border transition-colors",
                   alertsOn
                     ? "border-fg bg-fg"
-                    : "border-line-strong bg-[rgba(139,53,255,0.04)]",
+                    : "border-line-strong bg-[rgba(255,61,110,0.04)]",
                 )}
               >
                 <span

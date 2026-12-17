@@ -1,11 +1,11 @@
 {
-  "name": "CrownRemember",
-  "short_name": "CrownRemember",
-  "description": "Remember. Relive. Forever. A community for conversations worth returning to.",
+  "name": "BlazeZoneX",
+  "short_name": "BlazeZoneX",
+  "description": "BlazeZoneX \u2014 where the wild web blooms. A community for conversations worth returning to.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050407",
-  "theme_color": "#050407",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "/icon-192.png",

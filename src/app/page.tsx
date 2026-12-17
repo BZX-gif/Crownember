@@ -5,7 +5,8 @@ import { rooms, topicLikes, topics, users } from "@/db/schema";
 import { Avatar, FounderChip, RankBadge } from "@/components/ui";
 import { PostRow } from "@/components/post-row";
 import { BrandMark } from "@/components/brand";
-import { CrownVisual } from "@/components/crown-visual";
+import { Bloom, FlowerMandala } from "@/components/flower";
+import { CodeRain } from "@/components/code-rain";
 import { Reveal } from "@/components/reveal";
 import { EmptyState, RoomGlyph, buttonClass } from "@/components/primitives";
 import {
@@ -13,7 +14,7 @@ import {
   ArrowRightIcon,
   ChatIcon,
   ClockIcon,
-  CrownIcon,
+  FlowerIcon,
   DevicesIcon,
   FeedIcon,
   ForumIcon,
@@ -115,26 +116,27 @@ export default async function HomePage({
       <section className="relative overflow-hidden border-b border-line">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_78%_8%,rgba(139,53,255,0.2),transparent_62%),radial-gradient(700px_480px_at_8%_92%,rgba(139,53,255,0.1),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_78%_8%,rgba(255,61,110,0.2),transparent_62%),radial-gradient(700px_480px_at_8%_92%,rgba(255,61,110,0.1),transparent_60%)]"
         />
+        <CodeRain className="absolute inset-0 opacity-70 [mask-image:radial-gradient(78%_78%_at_58%_38%,black,transparent)]" />
         <div className="page-shell relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-8 lg:py-24">
           <div className="min-w-0">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line-strong/70 bg-[rgba(139,53,255,0.09)] py-1.5 pl-2.5 pr-3.5 text-[12px] font-medium text-royal shadow-[0_0_20px_rgba(139,53,255,0.14)]">
-              <CrownIcon size={14} />
-              Remember. Relive. Forever.
+            <p className="inline-flex items-center gap-2 rounded-full border border-line-strong/70 bg-[rgba(255,61,110,0.09)] py-1.5 pl-2.5 pr-3.5 text-[12px] font-medium text-royal shadow-[0_0_20px_rgba(255,61,110,0.14)]">
+              <FlowerIcon size={14} />
+              Where the wild web blooms
             </p>
             <h1 className="display-title mt-6 text-[2.6rem] leading-[1.04] text-fg sm:text-6xl lg:text-[4.4rem]">
-              <span className="text-gradient-royal">CrownRemember</span>
+              <span className="text-gradient-royal">BlazeZoneX</span>
               <span className="mt-1 block">
-                Your Memories.
+                The wild web,
                 <br />
-                Lifelong.
+                in full bloom.
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-              Store, organize and relive your most precious conversations with
-              elegance and simplicity — a permanent forum, live rooms, and the
-              people who matter, all in one beautiful place.
+              Plant a post and watch a whole garden grow — a permanent forum,
+              live rooms, private groups and the people who matter, blooming
+              together in one wild place. Click anywhere. Flowers happen.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {publicUser ? (
@@ -179,7 +181,7 @@ export default async function HomePage({
                 <div>
                   <p className="text-sm font-medium text-fg">Founding membership</p>
                   <p className="mt-1 text-xs leading-relaxed text-muted">
-                    The first ten members shape CrownRemember and keep a permanent Founding badge.
+                    The first ten members shape BlazeZoneX and keep a permanent Founding badge.
                   </p>
                 </div>
                 <SparkIcon size={18} className="shrink-0 text-royal" />
@@ -190,7 +192,7 @@ export default async function HomePage({
                     key={i}
                     className={
                       i < seats.taken
-                        ? "h-1.5 rounded-full bg-gradient-to-r from-accent to-royal shadow-[0_0_8px_rgba(139,53,255,0.7)]"
+                        ? "h-1.5 rounded-full bg-gradient-to-r from-accent to-royal shadow-[0_0_8px_rgba(255,61,110,0.7)]"
                         : "h-1.5 rounded-full border border-line-strong/50 bg-transparent"
                     }
                   />
@@ -210,7 +212,12 @@ export default async function HomePage({
             </div>
           </div>
 
-          <CrownVisual className="animate-fade-in mx-auto w-full max-w-[540px] lg:max-w-none" />
+          <div className="relative mx-auto w-full max-w-[540px] lg:max-w-none">
+            <FlowerMandala />
+            <Bloom size={54} variant="flame" delay={0.45} className="absolute -left-1 top-8 hidden sm:block" />
+            <Bloom size={42} variant="gold" delay={0.7} className="absolute bottom-10 right-0 hidden sm:block" />
+            <Bloom size={34} variant="pink" delay={1.0} className="absolute -bottom-2 left-[16%] hidden lg:block" />
+          </div>
         </div>
       </section>
 
@@ -218,7 +225,7 @@ export default async function HomePage({
       <section id="features" aria-labelledby="features-heading" className="scroll-mt-24">
         <div className="page-shell py-14 sm:py-16">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">Why CrownRemember</p>
+            <p className="eyebrow">Why BlazeZoneX</p>
             <h2 id="features-heading" className="display-title mt-3 text-3xl text-fg sm:text-4xl">
               Made to be returned to.
             </h2>
@@ -240,7 +247,7 @@ export default async function HomePage({
                 body: "Your permanent posts live on the forum, accounts are protected by hashed passwords and rate-limited sign-in, and the Vault stays passcode-sealed.",
               },
               {
-                Icon: CrownIcon,
+                Icon: FlowerIcon,
                 title: "Premium Experience",
                 body: "A calm, considered space with reputation earned by contributing — never bought, never gamed by an algorithm.",
               },
@@ -251,8 +258,8 @@ export default async function HomePage({
               },
             ].map(({ Icon, title, body }) => (
               <Reveal as="li" key={title} className="h-full">
-                <div className="glass-card group h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_20px_50px_rgba(0,0,0,0.45),0_0_36px_rgba(139,53,255,0.22)]">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong/60 bg-[rgba(139,53,255,0.12)] text-royal shadow-[0_0_20px_rgba(139,53,255,0.22)] transition-shadow group-hover:shadow-[0_0_28px_rgba(139,53,255,0.4)]">
+                <div className="glass-card group h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_20px_50px_rgba(0,0,0,0.45),0_0_36px_rgba(255,61,110,0.22)]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong/60 bg-[rgba(255,61,110,0.12)] text-royal shadow-[0_0_20px_rgba(255,61,110,0.22)] transition-shadow group-hover:shadow-[0_0_28px_rgba(255,61,110,0.4)]">
                     <Icon size={20} />
                   </span>
                   <h3 className="mt-5 text-[15px] font-semibold text-fg">{title}</h3>
@@ -268,20 +275,20 @@ export default async function HomePage({
       <section id="showcase" aria-labelledby="showcase-heading" className="relative scroll-mt-24 overflow-hidden border-y border-line">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(760px_440px_at_18%_50%,rgba(139,53,255,0.13),transparent_62%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(760px_440px_at_18%_50%,rgba(255,61,110,0.13),transparent_62%)]"
         />
         <div className="page-shell relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
           <Reveal className="[perspective:1400px]">
-            <div className="glass-card overflow-hidden rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.55),0_0_50px_rgba(139,53,255,0.12)] lg:[transform:rotateY(-9deg)_rotateX(3deg)]">
+            <div className="glass-card overflow-hidden rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.55),0_0_50px_rgba(255,61,110,0.12)] lg:[transform:rotateY(-9deg)_rotateX(3deg)]">
               <div className="flex items-center gap-3 border-b border-line px-4 py-3">
                 <BrandMark size={22} />
                 <span className="text-[13px] font-semibold text-fg">
-                  Crown<span className="text-gradient-royal">Remember</span>
+                  Blaze<span className="text-gradient-royal">ZoneX</span>
                 </span>
                 <span className="ml-auto flex items-center gap-1.5" aria-hidden="true">
-                  <span className="h-2 w-2 rounded-full bg-[rgba(181,107,255,0.5)]" />
-                  <span className="h-2 w-2 rounded-full bg-[rgba(181,107,255,0.35)]" />
-                  <span className="h-2 w-2 rounded-full bg-[rgba(181,107,255,0.2)]" />
+                  <span className="h-2 w-2 rounded-full bg-[rgba(255,138,61,0.5)]" />
+                  <span className="h-2 w-2 rounded-full bg-[rgba(255,138,61,0.35)]" />
+                  <span className="h-2 w-2 rounded-full bg-[rgba(255,138,61,0.2)]" />
                 </span>
               </div>
               <div className="grid sm:grid-cols-[132px_minmax(0,1fr)]">
@@ -291,7 +298,7 @@ export default async function HomePage({
                       key={label}
                       className={
                         index === 0
-                          ? "mb-0.5 flex items-center gap-2 rounded-md bg-[rgba(139,53,255,0.16)] px-2 py-1.5 text-[11px] font-medium text-fg"
+                          ? "mb-0.5 flex items-center gap-2 rounded-md bg-[rgba(255,61,110,0.16)] px-2 py-1.5 text-[11px] font-medium text-fg"
                           : "mb-0.5 flex items-center gap-2 rounded-md px-2 py-1.5 text-[11px] text-muted"
                       }
                     >
@@ -336,12 +343,12 @@ export default async function HomePage({
           </Reveal>
 
           <Reveal>
-            <p className="eyebrow">More Than Just Storage</p>
+            <p className="eyebrow">More Than Just Posting</p>
             <h2 id="showcase-heading" className="display-title mt-3 text-3xl text-fg sm:text-4xl">
-              A World of Memories in One Place
+              A Whole Garden in One Place
             </h2>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-              CrownRemember keeps the conversations that matter — the permanent
+              BlazeZoneX keeps the conversations that matter — the permanent
               posts worth returning to, the fleeting rooms that clear themselves,
               and the private circles where only your people can see you.
             </p>
@@ -364,7 +371,7 @@ export default async function HomePage({
                 },
               ].map(({ Icon, title, body }) => (
                 <li key={title} className="flex gap-3.5">
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong/60 bg-[rgba(139,53,255,0.1)] text-royal shadow-[0_0_16px_rgba(139,53,255,0.18)]">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong/60 bg-[rgba(255,61,110,0.1)] text-royal shadow-[0_0_16px_rgba(255,61,110,0.18)]">
                     <Icon size={16} />
                   </span>
                   <span>
@@ -395,8 +402,8 @@ export default async function HomePage({
                 aria-current={index === 0 ? "page" : undefined}
                 className={
                   index === 0
-                    ? "flex items-center gap-2.5 rounded-md bg-[rgba(139,53,255,0.055)] px-2.5 py-2 text-[13px] font-medium text-fg"
-                    : "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-[rgba(139,53,255,0.035)] hover:text-fg"
+                    ? "flex items-center gap-2.5 rounded-md bg-[rgba(255,61,110,0.055)] px-2.5 py-2 text-[13px] font-medium text-fg"
+                    : "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-muted transition-colors hover:bg-[rgba(255,61,110,0.035)] hover:text-fg"
                 }
               >
                 <Icon size={15} />
@@ -416,7 +423,7 @@ export default async function HomePage({
                 href="/register"
                 className="flex items-center gap-2.5 rounded-md border border-line px-2.5 py-2 text-[13px] text-muted transition-colors hover:border-line-strong hover:text-fg"
               >
-                <SparkIcon size={15} /> Join CrownRemember
+                <SparkIcon size={15} /> Join BlazeZoneX
               </Link>
             )}
           </nav>
@@ -448,7 +455,7 @@ export default async function HomePage({
                 className={
                   popular
                     ? "rounded-md px-2.5 py-1 text-[11px] text-muted transition-colors hover:text-fg"
-                    : "rounded-md bg-[rgba(139,53,255,0.16)] px-2.5 py-1 text-[11px] font-medium text-fg shadow-[inset_0_0_0_1px_rgba(181,107,255,0.2)]"
+                    : "rounded-md bg-[rgba(255,61,110,0.16)] px-2.5 py-1 text-[11px] font-medium text-fg shadow-[inset_0_0_0_1px_rgba(255,138,61,0.2)]"
                 }
               >
                 Latest
@@ -457,7 +464,7 @@ export default async function HomePage({
                 href="/?sort=popular"
                 className={
                   popular
-                    ? "rounded-md bg-[rgba(139,53,255,0.16)] px-2.5 py-1 text-[11px] font-medium text-fg shadow-[inset_0_0_0_1px_rgba(181,107,255,0.2)]"
+                    ? "rounded-md bg-[rgba(255,61,110,0.16)] px-2.5 py-1 text-[11px] font-medium text-fg shadow-[inset_0_0_0_1px_rgba(255,138,61,0.2)]"
                     : "rounded-md px-2.5 py-1 text-[11px] text-muted transition-colors hover:text-fg"
                 }
               >
@@ -471,7 +478,7 @@ export default async function HomePage({
               className="mt-5"
               icon={<ForumIcon size={18} />}
               title="The first conversation is yours"
-              description="CrownRemember only shows real posts from real members. There is no seeded feed and no invented activity."
+              description="BlazeZoneX only shows real posts from real members. There is no seeded feed and no invented activity."
               action={
                 <Link
                   href={publicUser ? "/forum/new" : "/register"}
@@ -497,7 +504,7 @@ export default async function HomePage({
           <div className="mt-4 flex justify-end">
             <Link
               href="/forum"
-              className="tap-target inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-[rgba(139,53,255,0.04)] hover:text-fg"
+              className="tap-target inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-[rgba(255,61,110,0.04)] hover:text-fg"
             >
               Open the full forum <ArrowRightIcon size={13} />
             </Link>
@@ -524,7 +531,7 @@ export default async function HomePage({
                   <Link
                     key={room.slug}
                     href={`/chat/${room.slug}`}
-                    className="group flex items-start gap-3 py-3 transition-colors hover:bg-[rgba(139,53,255,0.02)]"
+                    className="group flex items-start gap-3 py-3 transition-colors hover:bg-[rgba(255,61,110,0.02)]"
                   >
                     <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-line text-muted transition-colors group-hover:text-fg">
                       <RoomGlyph icon={display.icon} size={14} />
@@ -561,7 +568,7 @@ export default async function HomePage({
                 <Link
                   key={member.id}
                   href={`/players/${encodeURIComponent(member.username)}`}
-                  className="flex items-center gap-2.5 py-2.5 transition-colors hover:bg-[rgba(139,53,255,0.02)]"
+                  className="flex items-center gap-2.5 py-2.5 transition-colors hover:bg-[rgba(255,61,110,0.02)]"
                 >
                   <Avatar name={member.username} size={26} dev={member.dev} avatarUrl={avatarUrlFor(member)} />
                   <span className="min-w-0 flex-1">

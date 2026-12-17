@@ -11,8 +11,8 @@ import { ShieldIcon } from "@/components/icons";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Join CrownRemember",
-  description: "Create a free CrownRemember account.",
+  title: "Join BlazeZoneX",
+  description: "Create a free BlazeZoneX account.",
 };
 
 export default async function RegisterPage() {
@@ -25,14 +25,14 @@ export default async function RegisterPage() {
     <div className="mx-auto grid w-full max-w-5xl items-start gap-12 px-5 py-12 lg:grid-cols-[1fr_400px] lg:gap-20">
       <div className="hidden lg:block">
         <Brand size={30} />
-        <p className="eyebrow mt-8">CrownRemember</p>
+        <p className="eyebrow mt-8">BlazeZoneX</p>
         <h1 className="display-title mt-3 text-4xl leading-[1.08] text-fg">
-          Your Memories.
+          Plant something.
           <br />
-          <span className="text-gradient-royal">Lifelong.</span>
+          <span className="text-gradient-royal">Watch it bloom.</span>
         </h1>
         <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-          CrownRemember is a social platform built around conversation instead of
+          BlazeZoneX is a social platform built around conversation instead of
           engagement metrics. Join free, choose a username, and write something
           worth replying to.
         </p>
@@ -50,7 +50,7 @@ export default async function RegisterPage() {
                 key={index}
                 className={
                   index < seats.taken
-                    ? "h-1.5 rounded-full bg-gradient-to-r from-accent to-royal shadow-[0_0_8px_rgba(139,53,255,0.7)]"
+                    ? "h-1.5 rounded-full bg-gradient-to-r from-accent to-royal shadow-[0_0_8px_rgba(255,61,110,0.7)]"
                     : "h-1.5 rounded-full border border-line-strong/50"
                 }
               />
@@ -71,9 +71,9 @@ export default async function RegisterPage() {
       <div className="mx-auto w-full max-w-sm lg:mt-2">
 
         {seats.open ? (
-          <div className="glass-card rounded-2xl p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_36px_rgba(139,53,255,0.12)] sm:p-7">
+          <div className="glass-card rounded-2xl p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_36px_rgba(255,61,110,0.12)] sm:p-7">
             <p className="eyebrow">Create account</p>
-            <h1 className="display-title mt-2 text-2xl text-fg">Join CrownRemember</h1>
+            <h1 className="display-title mt-2 text-2xl text-fg">Join BlazeZoneX</h1>
             <p className="mt-1.5 text-xs leading-relaxed text-muted">
               Free, no card, no advertising. A founding seat is reserved for you.
             </p>

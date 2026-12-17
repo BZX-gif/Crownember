@@ -77,7 +77,7 @@ export function LikeButton({
       className={cn(
         "inline-flex items-center gap-1.5 rounded-md font-medium transition-colors disabled:opacity-50",
         size === "md" ? "h-9 px-3 text-sm" : "tap-target h-7 px-2 text-xs",
-        liked ? "text-fg" : "text-muted hover:bg-[rgba(139,53,255,0.05)] hover:text-fg",
+        liked ? "text-fg" : "text-muted hover:bg-[rgba(255,61,110,0.05)] hover:text-fg",
         className,
       )}
     >

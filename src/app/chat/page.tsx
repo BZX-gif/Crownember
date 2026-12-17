@@ -24,7 +24,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Chat",
-  description: "Ephemeral rooms for the CrownRemember community. Nothing here is permanent.",
+  description: "Ephemeral rooms for the BlazeZoneX community. Nothing here is permanent.",
 };
 
 /** Recent-activity cutoff, computed outside render. */
@@ -148,8 +148,8 @@ export default async function ChatHomePage() {
                     <span
                       className={
                         isVault
-                          ? "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line-strong bg-[rgba(139,53,255,0.06)] text-fg"
-                          : "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-[rgba(139,53,255,0.03)] text-muted transition-colors group-hover:text-fg"
+                          ? "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line-strong bg-[rgba(255,61,110,0.06)] text-fg"
+                          : "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-[rgba(255,61,110,0.03)] text-muted transition-colors group-hover:text-fg"
                       }
                     >
                       <RoomGlyph icon={display.icon} size={18} />

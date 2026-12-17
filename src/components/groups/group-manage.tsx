@@ -255,7 +255,7 @@ export function GroupManagePanel({
       {capabilities.isOwner && (
         <p className="border-t border-line px-4 py-3 text-[11px] leading-relaxed text-subtle">
           Owners cannot leave their own group — transfer ownership or delete it.
-          Premium capacity is granted by CrownRemember staff, never purchased in-app.
+          Premium capacity is granted by BlazeZoneX staff, never purchased in-app.
         </p>
       )}
 
@@ -394,7 +394,7 @@ export function GroupManagePanel({
                     key={member.userId}
                     className={cn(
                       "flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] transition-colors",
-                      targetUserId === member.userId ? "bg-[rgba(139,53,255,0.08)] text-fg" : "text-muted hover:bg-[rgba(139,53,255,0.04)]",
+                      targetUserId === member.userId ? "bg-[rgba(255,61,110,0.08)] text-fg" : "text-muted hover:bg-[rgba(255,61,110,0.04)]",
                     )}
                   >
                     <input
@@ -479,7 +479,7 @@ export function ModalShell({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md p-1 text-subtle transition-colors hover:bg-[rgba(139,53,255,0.06)] hover:text-fg"
+            className="rounded-md p-1 text-subtle transition-colors hover:bg-[rgba(255,61,110,0.06)] hover:text-fg"
           >
             <XIcon size={15} />
           </button>

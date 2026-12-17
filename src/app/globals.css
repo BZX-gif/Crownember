@@ -1,29 +1,27 @@
 @import "tailwindcss";
 
 /* ============================================================
-   CrownRemember design tokens
-   Cinematic black-and-purple system: deep ink (#050407),
-   purple-black surfaces (#0D0815), electric royal purple
-   (#8B35FF) with a softer violet (#B56BFF) for highlights.
-   Dark glass surfaces, translucent purple borders, restrained
-   lighting. One system drives every page — landing, forum,
-   rooms, groups, messages, profiles and auth alike.
+   BlazeZoneX design tokens
+   Complete black canvas (#000000). Surfaces are near-black,
+   borders are faint white, and the only colour in the system
+   comes from the flowers: hot bloom pink (#FF3D6E) melting
+   into flame orange (#FF8A3D). Petals drift over everything.
    ============================================================ */
 @theme {
-  --color-ink: #050407;
-  --color-panel: #0d0815;
-  --color-raised: #120a1e;
-  --color-elevated: #180e28;
-  --color-line: rgba(139, 53, 255, 0.16);
-  --color-line-strong: rgba(181, 107, 255, 0.34);
-  --color-fg: #f5f2fa;
-  --color-muted: #bdb2cf;
-  --color-subtle: #9a8fb3;
-  --color-accent: #8b35ff;
-  --color-royal: #b56bff;
+  --color-ink: #000000;
+  --color-panel: #070707;
+  --color-raised: #0d0d0d;
+  --color-elevated: #141414;
+  --color-line: rgba(255, 255, 255, 0.12);
+  --color-line-strong: rgba(255, 255, 255, 0.26);
+  --color-fg: #fafafa;
+  --color-muted: #b8b8b8;
+  --color-subtle: #8f8f8f;
+  --color-accent: #ff3d6e;
+  --color-royal: #ff8a3d;
   --color-success: #6ee7b7;
   --color-danger: #fda4af;
-  --color-info: #c4a6ff;
+  --color-info: #ffb03d;
 
   --font-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
     "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial,
@@ -47,11 +45,7 @@ html {
 }
 
 body {
-  background-color: var(--color-ink);
-  background-image:
-    radial-gradient(1100px 560px at 82% -12%, rgba(139, 53, 255, 0.13), transparent 62%),
-    radial-gradient(900px 700px at -12% 108%, rgba(139, 53, 255, 0.07), transparent 60%);
-  background-attachment: fixed;
+  background-color: #000000;
   -webkit-tap-highlight-color: transparent;
   color: var(--color-fg);
   font-family: var(--font-sans);
@@ -62,12 +56,12 @@ body {
 }
 
 ::selection {
-  background-color: rgba(139, 53, 255, 0.85);
+  background-color: rgba(255, 61, 110, 0.9);
   color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid rgba(181, 107, 255, 0.9);
+  outline: 2px solid rgba(255, 138, 61, 0.9);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -107,14 +101,14 @@ body {
 
   .surface {
     background:
-      linear-gradient(165deg, rgba(181, 107, 255, 0.055), rgba(13, 8, 21, 0) 46%),
+      linear-gradient(165deg, rgba(255, 61, 110, 0.05), rgba(0, 0, 0, 0) 46%),
       var(--color-panel);
     border: 1px solid var(--color-line);
   }
 
   .surface-raised {
     background:
-      linear-gradient(165deg, rgba(181, 107, 255, 0.07), rgba(13, 8, 21, 0) 46%),
+      linear-gradient(165deg, rgba(255, 138, 61, 0.05), rgba(0, 0, 0, 0) 46%),
       var(--color-raised);
     border: 1px solid var(--color-line);
   }
@@ -131,20 +125,20 @@ body {
     text-wrap: balance;
   }
 
-  /* Royal purple gradient text for hero / brand highlights. */
+  /* Flame-to-bloom gradient text for brand highlights. */
   .text-gradient-royal {
-    background: linear-gradient(94deg, #8b35ff 0%, #b56bff 52%, #dcbfff 100%);
+    background: linear-gradient(94deg, #ff3d6e 0%, #ff6a3d 52%, #ffb03d 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* Dark glassmorphism card with restrained purple lighting. */
+  /* Dark glass card on pure black, lit faintly by bloom pink. */
   .glass-card {
     background:
-      linear-gradient(160deg, rgba(139, 53, 255, 0.09), rgba(13, 8, 21, 0.55) 52%),
-      rgba(13, 8, 21, 0.72);
-    border: 1px solid rgba(181, 107, 255, 0.18);
+      linear-gradient(160deg, rgba(255, 61, 110, 0.07), rgba(0, 0, 0, 0.55) 52%),
+      rgba(7, 7, 7, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
@@ -152,7 +146,7 @@ body {
   .prose-body {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    color: #ddd6ea;
+    color: #e3e3e3;
     font-size: 0.9375rem;
     line-height: 1.75;
     text-wrap: pretty;
@@ -170,16 +164,13 @@ body {
     transition: background-color 140ms ease;
   }
   .row-hover:hover {
-    background-color: rgba(139, 53, 255, 0.045);
+    background-color: rgba(255, 61, 110, 0.045);
   }
 
   .avatar-initials::before {
     content: attr(data-initials);
   }
 
-  /* Compact inline controls stay visually small but remain comfortable to
-     tap: the pseudo-element extends the hit area to 44px without moving
-     anything on the page. */
   .tap-target {
     position: relative;
   }
@@ -199,7 +190,7 @@ body {
    ============================================================ */
 .nice-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(181, 107, 255, 0.28) transparent;
+  scrollbar-color: rgba(255, 138, 61, 0.3) transparent;
 }
 .nice-scroll::-webkit-scrollbar {
   width: 8px;
@@ -209,17 +200,17 @@ body {
   background: transparent;
 }
 .nice-scroll::-webkit-scrollbar-thumb {
-  background: rgba(181, 107, 255, 0.24);
+  background: rgba(255, 138, 61, 0.26);
   border-radius: 9999px;
 }
 .nice-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(181, 107, 255, 0.42);
+  background: rgba(255, 61, 110, 0.45);
 }
 
 /* ============================================================
-   Motion — quiet feedback and hero atmosphere only.
-   All animations are transform/opacity-only and are disabled
-   under prefers-reduced-motion (see below).
+   Motion — flowers revealing themselves.
+   Blooms scale-and-unfurl, mandalas rotate slowly, petals
+   (canvas) drift. Everything stops under reduced-motion.
    ============================================================ */
 @keyframes vyron-fade {
   from {
@@ -235,8 +226,7 @@ body {
   animation: vyron-fade 160ms ease-out both;
 }
 
-/* Scroll reveal: elements start slightly lowered and settle in
-   when the Reveal component marks them visible. */
+/* Scroll reveal. */
 @keyframes crown-rise {
   from {
     opacity: 0;
@@ -254,51 +244,81 @@ body {
   animation: crown-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Hero crown: gentle float, orbital ring spin, soft halo pulse. */
-@keyframes crown-float {
-  0%,
-  100% {
-    transform: translateY(0);
+/* A flower revealing itself: from a tight bud (scale 0, wound
+   -70deg) unfurling open with a soft overshoot. */
+@keyframes bloom-unfurl {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-70deg);
   }
-  50% {
-    transform: translateY(-12px);
+  60% {
+    opacity: 1;
+    transform: scale(1.12) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
   }
 }
-.animate-crown-float {
-  animation: crown-float 7s ease-in-out infinite;
+.bloom-in {
+  animation: bloom-unfurl 900ms cubic-bezier(0.34, 1.4, 0.44, 1) both;
+  transform-origin: center;
 }
 
-@keyframes crown-orbit {
+/* Click-burst bloom: unfurls fast, then withers away. */
+@keyframes bloom-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(-90deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15) rotate(14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(28deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58%) scale(0.55) rotate(48deg);
+  }
+}
+.bloom-burst {
+  animation: bloom-burst 950ms ease-out both;
+}
+
+@keyframes bloom-spin {
   to {
     transform: rotate(360deg);
   }
 }
-.animate-crown-orbit {
-  animation: crown-orbit 26s linear infinite;
+.animate-bloom-spin {
+  animation: bloom-spin 42s linear infinite;
 }
 
-@keyframes crown-orbit-rev {
+@keyframes bloom-spin-rev {
   to {
     transform: rotate(-360deg);
   }
 }
-.animate-crown-orbit-rev {
-  animation: crown-orbit-rev 38s linear infinite;
+.animate-bloom-spin-rev {
+  animation: bloom-spin-rev 58s linear infinite;
 }
 
-@keyframes crown-halo {
+@keyframes bloom-breathe {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.5;
     transform: scale(1);
   }
   50% {
-    opacity: 0.9;
-    transform: scale(1.06);
+    opacity: 0.85;
+    transform: scale(1.07);
   }
 }
-.animate-crown-halo {
-  animation: crown-halo 6s ease-in-out infinite;
+.animate-bloom-breathe {
+  animation: bloom-breathe 6s ease-in-out infinite;
 }
 
 @keyframes vyron-skeleton {
@@ -311,7 +331,7 @@ body {
   }
 }
 .skeleton {
-  background-color: rgba(139, 53, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   animation: vyron-skeleton 1.6s ease-in-out infinite;
 }
@@ -324,8 +344,8 @@ body {
 .spinner {
   width: 1rem;
   height: 1rem;
-  border: 1.5px solid rgba(181, 107, 255, 0.28);
-  border-top-color: #b56bff;
+  border: 1.5px solid rgba(255, 138, 61, 0.28);
+  border-top-color: #ff8a3d;
   border-radius: 50%;
   animation: vyron-spin 700ms linear infinite;
 }
@@ -369,11 +389,15 @@ body {
     scroll-behavior: auto !important;
   }
   .animate-fade-in,
-  .animate-crown-float,
-  .animate-crown-orbit,
-  .animate-crown-orbit-rev,
-  .animate-crown-halo {
+  .animate-bloom-spin,
+  .animate-bloom-spin-rev,
+  .animate-bloom-breathe {
     animation: none;
+  }
+  .bloom-in,
+  .bloom-burst {
+    animation: none;
+    opacity: 1;
   }
   .reveal {
     opacity: 1;

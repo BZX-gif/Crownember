@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { buttonClass } from "@/components/primitives";
+import { Bloom } from "@/components/flower";
 
 export const metadata = { title: "Not found" };
 
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[calc(100dvh_-_3.75rem)] w-full max-w-md flex-col justify-center px-5 py-16">
+      <Bloom size={72} variant="pink" className="mb-6 self-start" />
       <p className="eyebrow">404</p>
       <h1 className="display-title mt-2 text-3xl text-fg">
         This page does not exist.

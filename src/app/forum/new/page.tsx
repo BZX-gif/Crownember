@@ -29,7 +29,7 @@ export default async function NewTopicPage() {
               Sign in
             </Link>
             <Link href="/register" className={buttonClass("primary", "md")}>
-              Join CrownRemember
+              Join BlazeZoneX
             </Link>
           </div>
         </div>
